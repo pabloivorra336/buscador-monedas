@@ -1,0 +1,20 @@
+# Configuración: Q-learning, nivel 2 (umbral de puntos y límite de 50 pasos).
+semilla: 0
+
+entorno:
+  nivel: 2
+  limite_pasos: 50        # no llegar a la meta en 50 pasos: -10 y partida truncada
+  umbral_puntos: 5        # meta con puntos >= 5: +10; con menos: -5
+  penalizacion_paso: 0    # 0 o -0.5
+
+agente:
+  alpha: 0.5
+  gamma: 0.99
+  epsilon_max: 1.0
+  epsilon_min: 0.01
+  epsilon_percentage: 0.25
+  training_tests: [100, 10]   # test intermedio cada 100 episodios, con 10 partidas
+
+total_episodes_train: 20000    # PROVISIONAL: lo fijo yo antes del entrenamiento largo
+total_episodes_test: 100
+modelo: qtable_qlearning_nivel2.pkl   # se guarda en models/

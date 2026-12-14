@@ -3,6 +3,9 @@ semilla: 0
 
 entorno:
   nivel: 1
+  limite_pasos: 200       # nivel 1: 200 (el de Four Room). Nivel 2: 50
+  umbral_puntos: 5        # solo se usa en nivel >= 2
+  penalizacion_paso: 0    # 0 o -0.5
 
 agente:
   alpha: 0.5

@@ -20,6 +20,14 @@ def test_human(config_file):
     n_steps = 0
     running = True
 
+    # reglas de la partida (las mismas que ve el agente)
+    limite_pasos = environment.spec.max_episode_steps
+    if environment.nivel >= 2:
+        umbral = f"{environment.umbral_puntos} puntos"
+    else:
+        umbral = "sin umbral"
+    print(f"Nivel {environment.nivel} | Umbral: {umbral} | Límite: {limite_pasos} pasos"
+          f" | Penalización por paso: {environment.penalizacion_paso}")
     print("Controles. FLECHAS: mover una casilla | [R] reiniciar | [Esc] salir")
     while running:
         for event in pygame.event.get():
@@ -40,9 +48,15 @@ def test_human(config_file):
                     next_state, reward, terminated, truncated, info = environment.step(action)
                     total_reward += reward
                     n_steps += 1
-                    print(f"Paso {n_steps}: recompensa {reward:+.1f} | puntos {info['puntos']:.0f}")
+                    print(f"Paso {n_steps}/{limite_pasos}: recompensa {reward:+.1f}"
+                          f" | puntos {info['puntos']:.0f}")
                     if terminated or truncated:
-                        if terminated:
+                        if terminated and environment.nivel >= 2:
+                            if info['puntos'] >= environment.umbral_puntos:
+                                print("Fin: llega a la meta con el umbral. ¡Victoria!")
+                            else:
+                                print("Fin: llega a la meta sin el umbral.")
+                        elif terminated:
                             print("Fin: llega a la meta.")
                         else:
                             print("Fin: límite de pasos.")
