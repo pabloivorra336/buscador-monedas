@@ -12,17 +12,32 @@ class BuscadorWrapper(gym.Wrapper):
         - oro +3, cobre +1, envenenada -5 (cada moneda una sola vez)
         - llegar a la meta: recompensa_meta (+10) y acaba la partida
     """
-    def __init__(self, environment, params={}):
+    def __init__(self, environment, params={}, render_mode=None):
         super().__init__(environment)
         self.nivel = params.get('nivel', 1)
         self.recompensa_meta = params.get('recompensa_meta', 10.0)
         # puntos = suma de las monedas cogidas (el +10 de la meta no cuenta)
         self.puntos = 0.0
+        # dibujo propio (entorno/render.py); Four Room se crea sin render
+        self.modo_render = render_mode
+
+    def render(self):
+        # se importa aquí para que el entrenamiento no cargue render.py
+        from entorno.render import dibujar
+        dibujar(self.env)
+
+    def close(self):
+        if self.modo_render == 'human':
+            from entorno.render import cerrar
+            cerrar()
+        super().close()
 
     def reset(self, **kwargs):
         self.puntos = 0.0
         obs, info = self.env.reset(**kwargs)
         info['puntos'] = self.puntos
+        if self.modo_render == 'human':
+            self.render()
         return obs, info
 
     def step(self, action):
@@ -35,19 +50,22 @@ class BuscadorWrapper(gym.Wrapper):
             reward = float(np.dot(VALORES_MONEDAS, reward_vec))
             self.puntos += reward
         info['puntos'] = self.puntos
+        if self.modo_render == 'human':
+            self.render()
         return obs, reward, terminated, truncated, info
 
 
 def make_env(params={}, render_mode=None):
     """
     Crea Four Room con nuestro mapa y le pone el wrapper.
+    Four Room va sin render (su ventana solo muestra 13 filas); dibuja el wrapper.
     """
     maze = mapa_a_maze(MAPA)
-    environment = mo_gym.make("four-room-v0", maze=maze, render_mode=render_mode)
-    return BuscadorWrapper(environment, params=params)
+    environment = mo_gym.make("four-room-v0", maze=maze)
+    return BuscadorWrapper(environment, params=params, render_mode=render_mode)
 
 
-def test_ruta_a_mano():
+def test_ruta_a_mano(render_mode=None):
     """
     Comprobación de cordura: ruta escrita a mano con la recompensa esperada en cada paso.
     Acciones: 0 izquierda, 1 arriba, 2 derecha, 3 abajo.
@@ -71,7 +89,7 @@ def test_ruta_a_mano():
     ruta += [(1, 0), (1, 0)]                          # -> (0,3)
     ruta += [(0, 10)]                                 # (0,2) meta +10
 
-    environment = make_env(params={'nivel': 1})
+    environment = make_env(params={'nivel': 1}, render_mode=render_mode)
     state, info = environment.reset(seed=0)
     total_reward = 0
     for i, (action, reward_esperada) in enumerate(ruta):
