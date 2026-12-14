@@ -1,4 +1,4 @@
-# Configuración: Q-learning, nivel 2 (umbral de puntos y límite de 50 pasos).
+# Configuración: nivel 2 (umbral de puntos y límite de 50 pasos).
 semilla: 0
 
 entorno:
@@ -7,7 +7,9 @@ entorno:
   umbral_puntos: 5        # meta con puntos >= 5: +10; con menos: -5
   penalizacion_paso: 0    # 0 o -0.5
 
-agente:
+agente: qlearning         # qlearning, sarsa o expected_sarsa
+
+params:                   # hiperparámetros del agente
   alpha: 0.5
   gamma: 0.99
   epsilon_max: 1.0
@@ -17,4 +19,4 @@ agente:
 
 total_episodes_train: 20000    # PROVISIONAL: lo fijo yo antes del entrenamiento largo
 total_episodes_test: 100
-modelo: qtable_qlearning_nivel2.pkl   # se guarda en models/
+# el modelo se guarda en models/qtable_<agente>_nivel<nivel>.pkl

@@ -1,4 +1,6 @@
 from agentes.qlearning import QLearning
+from agentes.sarsa import SARSA
+from agentes.expected_sarsa import ExpectedSARSA
 from entorno.buscador_env import make_env
 import matplotlib.pyplot as plt
 import numpy as np
@@ -7,6 +9,11 @@ import yaml
 import os
 import sys
 
+# valor de «agente» en el YAML → clase del agente
+AGENTES = {'qlearning': QLearning,
+           'sarsa': SARSA,
+           'expected_sarsa': ExpectedSARSA}
+
 
 def read_config(filename):
     """
@@ -14,6 +21,13 @@ def read_config(filename):
     """
     with open(filename, 'r', encoding='utf-8') as f:
         return yaml.safe_load(f)
+
+
+def model_filename(config):
+    """
+    Ruta del modelo: models/qtable_<agente>_nivel<nivel>.pkl
+    """
+    return os.path.join('models', 'qtable_' + config['agente'] + '_nivel' + str(config['entorno']['nivel']) + '.pkl')
 
 
 def plot_results(rewards_train, rewards_inline_test, epsilons, filter=False, window1=100, window2=5):
@@ -33,7 +47,7 @@ def plot_results(rewards_train, rewards_inline_test, epsilons, filter=False, win
     plt.show()
 
 
-def train_qlearning(config_file):
+def train_agente(config_file):
     config = read_config(config_file)
     # semillas fijas (la ε-greedy de clase usa random.uniform)
     seed = config['semilla']
@@ -43,16 +57,16 @@ def train_qlearning(config_file):
     environment.action_space.seed(seed)
     environment.reset(seed=seed)
     total_episodes_train = config['total_episodes_train']
-    params = config['agente']
-    qlearning = QLearning(environment=environment, params=params)
+    params = config['params']
+    agente = AGENTES[config['agente']](environment=environment, params=params)
     print('LET US LEARN NOW!')
-    rewards_train, rewards_inline_test, epsilons = qlearning.train(total_episodes=total_episodes_train)
+    rewards_train, rewards_inline_test, epsilons = agente.train(total_episodes=total_episodes_train)
     os.makedirs('models', exist_ok=True)
-    qlearning.save_model(filename=os.path.join('models', config['modelo']))
+    agente.save_model(filename=model_filename(config))
     plot_results(rewards_train, rewards_inline_test, epsilons, filter=True)
 
 
 if __name__ == "__main__":
     # uso: python buscador_train.py [configs/base.yaml]
     config_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join('configs', 'base.yaml')
-    train_qlearning(config_file)
+    train_agente(config_file)
