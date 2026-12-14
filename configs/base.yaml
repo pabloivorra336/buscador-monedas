@@ -1,0 +1,17 @@
+# Configuración base: Q-learning, nivel 1.
+semilla: 0
+
+entorno:
+  nivel: 1
+
+agente:
+  alpha: 0.5
+  gamma: 0.99
+  epsilon_max: 1.0
+  epsilon_min: 0.01
+  epsilon_percentage: 0.25
+  training_tests: [100, 10]   # test intermedio cada 100 episodios, con 10 partidas
+
+total_episodes_train: 5000    # PROVISIONAL: lo fijo yo antes del entrenamiento largo
+total_episodes_test: 100
+modelo: qtable_qlearning_nivel1.pkl   # se guarda en models/
