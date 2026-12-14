@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Propio del trabajo «El buscador de monedas» ---
+# Código de clase solo para consultar (no se sube)
+referencia_clase/
+# Configuración de PyCharm
+.idea/
