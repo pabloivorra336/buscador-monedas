@@ -3,7 +3,7 @@ import pygame
 # Dibujo propio del mapa entero (el render de Four Room solo muestra 13 filas).
 # No guarda estado: la posición y las monedas se leen de Four Room en cada llamada.
 
-TAM_CASILLA = 45  # píxeles por casilla
+TAM_CASILLA = 35  # píxeles por casilla
 
 SUELO = (235, 225, 200)
 LAVA = (220, 70, 20)
