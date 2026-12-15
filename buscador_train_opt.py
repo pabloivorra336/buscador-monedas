@@ -71,8 +71,9 @@ def plot_heatmap(total_results, alphas, gammas, config, n_semillas):
     im = ax.imshow(total_results)
     fig.colorbar(im, ax=ax, label='Recompensa media (test voraz)')
     # Show all ticks and label them with the respective list entries
-    ax.set_yticks(range(len(alphas)), labels=['{0:.2f}'.format(alpha) for alpha in alphas])
-    ax.set_xticks(range(len(gammas)), labels=['{0:.2f}'.format(gamma) for gamma in gammas])
+    # formato :g para que 0.995 y 0.99 salgan distintas
+    ax.set_yticks(range(len(alphas)), labels=['{0:g}'.format(alpha) for alpha in alphas])
+    ax.set_xticks(range(len(gammas)), labels=['{0:g}'.format(gamma) for gamma in gammas])
     # Loop over data dimensions and create text annotations.
     for i in range(len(alphas)):
         for j in range(len(gammas)):
