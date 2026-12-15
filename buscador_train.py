@@ -30,9 +30,10 @@ def read_config(filename):
 
 def model_filename(config):
     """
-    Ruta del modelo: models/qtable_<agente>_nivel<nivel>.pkl
+    Ruta del modelo: models/qtable_<agente>_nivel<nivel>_semilla<s>.pkl
     """
-    return os.path.join('models', 'qtable_' + config['agente'] + '_nivel' + str(config['entorno']['nivel']) + '.pkl')
+    return os.path.join('models', 'qtable_' + config['agente'] + '_nivel' + str(config['entorno']['nivel']) +
+                        '_semilla' + str(config['semilla']) + '.pkl')
 
 
 def save_results(config, rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train,
