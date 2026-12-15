@@ -30,10 +30,11 @@ def read_config(filename):
 
 def model_filename(config):
     """
-    Ruta del modelo: models/qtable_<agente>_nivel<nivel>_semilla<s>.pkl
+    Ruta del modelo: models/<subcarpeta>/qtable_<agente>_nivel<nivel>_semilla<s>.pkl
+    (subcarpeta opcional; sin ella, '' y la ruta es models/qtable_...).
     """
-    return os.path.join('models', 'qtable_' + config['agente'] + '_nivel' + str(config['entorno']['nivel']) +
-                        '_semilla' + str(config['semilla']) + '.pkl')
+    return os.path.join('models', config.get('subcarpeta', ''), 'qtable_' + config['agente'] + '_nivel' +
+                        str(config['entorno']['nivel']) + '_semilla' + str(config['semilla']) + '.pkl')
 
 
 def save_results(config, rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train,
@@ -43,7 +44,8 @@ def save_results(config, rewards_train, rewards_inline_test, epsilons, victorias
     """
     now = datetime.datetime.now()
     time_string = now.strftime("%Y%m%d_%H%M%S")
-    experiment_filename = os.path.join('results', 'train_' + config['agente'] + '_nivel' +
+    carpeta = os.path.join('results', config.get('subcarpeta', ''))
+    experiment_filename = os.path.join(carpeta, 'train_' + config['agente'] + '_nivel' +
                                        str(config['entorno']['nivel']) + '_semilla' +
                                        str(config['semilla']) + '_' + time_string + '.json')
     experiment_data = {
@@ -66,7 +68,7 @@ def save_results(config, rewards_train, rewards_inline_test, epsilons, victorias
         "rewards_aleatorio": [float(r) for r in results_aleatorio],
         "rewards_heuristico": [float(r) for r in results_heuristico]
     }
-    os.makedirs('results', exist_ok=True)
+    os.makedirs(carpeta, exist_ok=True)
     with open(experiment_filename, "w", encoding='utf-8') as f:
         json.dump(experiment_data, f)
     return experiment_filename
@@ -125,7 +127,7 @@ def train_test(config):
     rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train, pasos_train = \
         agente.train(total_episodes=total_episodes_train)
     tiempo_train = time.time() - t0
-    os.makedirs('models', exist_ok=True)
+    os.makedirs(os.path.dirname(model_filename(config)), exist_ok=True)
     agente.save_model(filename=model_filename(config))
     # TEST voraz (ε = 0) y agentes de referencia, y se guarda todo en un JSON
     results_test = agente.test(total_episodes=config['total_episodes_test'])

@@ -1,0 +1,43 @@
+# Estudio de penalización por paso (buscador_penalizacion.py): nivel 2, 3 agentes x 10 semillas
+# x 4 penalizaciones = 120 ejecuciones. Igual que final.yaml (mismos alfa y gamma, sin repetir
+# el barrido) salvo penalizacion_paso, que toma cada valor de la lista «penalizaciones».
+# La penalización 0 ya está hecha en el experimento final (configs/final.yaml).
+semillas: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+penalizaciones: [-0.05, -0.1, -0.25, -0.5]
+
+entorno:
+  nivel: 2
+  limite_pasos: 50        # no llegar a la meta en 50 pasos: -10 y partida truncada
+  umbral_puntos: 5        # meta con puntos >= 5: +10; con menos: -5
+  penalizacion_paso: 0    # se sustituye por cada valor de «penalizaciones»
+
+agentes:                  # hiperparámetros de cada agente (los de final.yaml)
+  qlearning:
+    params:
+      alpha: 0.05
+      gamma: 0.97
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]   # test intermedio cada 100 episodios, con 10 partidas
+  sarsa:
+    params:
+      alpha: 0.02
+      gamma: 0.99
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]
+  expected_sarsa:
+    params:
+      alpha: 0.02
+      gamma: 0.9
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]
+
+total_episodes_train: 20000
+total_episodes_test: 100
+# modelos: models/penalizacion/paso_<p>/qtable_<agente>_nivel2_semilla<s>.pkl
+# resultados: results/penalizacion/paso_<p>/train_<agente>_nivel2_semilla<s>_<fecha>.json
