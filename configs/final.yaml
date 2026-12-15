@@ -1,0 +1,40 @@
+# Experimento final (buscador_final.py): nivel 2, 3 agentes x 10 semillas.
+# Igual que nivel2.yaml salvo alfa y gamma, elegidos con el barrido fino.
+semillas: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+entorno:
+  nivel: 2
+  limite_pasos: 50        # no llegar a la meta en 50 pasos: -10 y partida truncada
+  umbral_puntos: 5        # meta con puntos >= 5: +10; con menos: -5
+  penalizacion_paso: 0    # 0 o -0.5
+
+agentes:                  # hiperparámetros de cada agente
+  qlearning:
+    params:
+      alpha: 0.05
+      gamma: 0.97
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]   # test intermedio cada 100 episodios, con 10 partidas
+  sarsa:
+    params:
+      alpha: 0.02
+      gamma: 0.99
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]
+  expected_sarsa:
+    params:
+      alpha: 0.02
+      gamma: 0.9
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]
+
+total_episodes_train: 20000
+total_episodes_test: 100
+# modelos: models/qtable_<agente>_nivel2_semilla<s>.pkl
+# resultados: results/train_<agente>_nivel2_semilla<s>_<fecha>.json y results/hardware_final.json

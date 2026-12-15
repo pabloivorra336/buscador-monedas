@@ -105,8 +105,11 @@ def plot_results(rewards_train, rewards_inline_test, epsilons, filter=False, win
     plt.show()
 
 
-def train_agente(config_file):
-    config = read_config(config_file)
+def train_test(config):
+    """
+    Entrena un agente con la configuración dada, hace el test voraz y los agentes de
+    referencia, y guarda el modelo y el JSON. También lo usa buscador_final.py.
+    """
     # semillas fijas (la ε-greedy de clase usa random.uniform)
     seed = config['semilla']
     random.seed(seed)
@@ -134,6 +137,12 @@ def train_agente(config_file):
     print('Test voraz:', np.mean(results_test), '+-', np.std(results_test),
           '| Tiempo de entrenamiento: {0:.1f} s'.format(tiempo_train))
     print('Resultados guardados en', filename)
+    return rewards_train, rewards_inline_test, epsilons, results_test, tiempo_train, filename
+
+
+def train_agente(config_file):
+    config = read_config(config_file)
+    rewards_train, rewards_inline_test, epsilons, results_test, tiempo_train, filename = train_test(config)
     plot_results(rewards_train, rewards_inline_test, epsilons, filter=True)
 
 
