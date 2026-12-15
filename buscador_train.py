@@ -1,10 +1,15 @@
 from agentes.qlearning import QLearning
 from agentes.sarsa import SARSA
 from agentes.expected_sarsa import ExpectedSARSA
+from agentes.aleatorio import Aleatorio
+from agentes.heuristico import Heuristico
 from entorno.buscador_env import make_env
 import matplotlib.pyplot as plt
 import numpy as np
+import datetime
 import random
+import time
+import json
 import yaml
 import os
 import sys
@@ -28,6 +33,54 @@ def model_filename(config):
     Ruta del modelo: models/qtable_<agente>_nivel<nivel>.pkl
     """
     return os.path.join('models', 'qtable_' + config['agente'] + '_nivel' + str(config['entorno']['nivel']) + '.pkl')
+
+
+def save_results(config, rewards_train, rewards_inline_test, epsilons, results_test,
+                 results_aleatorio, results_heuristico, tiempo_train):
+    """
+    Guarda los resultados en results/ como JSON (como save_results de la práctica 7B).
+    """
+    now = datetime.datetime.now()
+    time_string = now.strftime("%Y%m%d_%H%M%S")
+    experiment_filename = os.path.join('results', 'train_' + config['agente'] + '_nivel' +
+                                       str(config['entorno']['nivel']) + '_semilla' +
+                                       str(config['semilla']) + '_' + time_string + '.json')
+    experiment_data = {
+        "time_string": time_string,
+        "experiment_filename": experiment_filename,
+        "config": config,                     # parámetros, entorno y semilla
+        "tiempo_train_s": tiempo_train,
+        "rewards_train": [float(r) for r in rewards_train],
+        "rewards_inline_test": [float(r) for r in rewards_inline_test],
+        "epsilons": [float(e) for e in epsilons],
+        # test voraz (ε = 0) del agente entrenado
+        "rewards_test": [float(r) for r in results_test],
+        "mean_reward": float(np.mean(results_test)),
+        "std_reward": float(np.std(results_test)),
+        # agentes de referencia, mismas condiciones y mismo nº de partidas
+        "rewards_aleatorio": [float(r) for r in results_aleatorio],
+        "rewards_heuristico": [float(r) for r in results_heuristico]
+    }
+    os.makedirs('results', exist_ok=True)
+    with open(experiment_filename, "w", encoding='utf-8') as f:
+        json.dump(experiment_data, f)
+    return experiment_filename
+
+
+def test_referencia(clase, config):
+    """
+    Test de un agente de referencia (Aleatorio o Heuristico) con el mismo entorno y semilla.
+    """
+    seed = config['semilla']
+    random.seed(seed)
+    np.random.seed(seed)
+    environment = make_env(params=config['entorno'])
+    environment.action_space.seed(seed)
+    environment.reset(seed=seed)
+    agente = clase(environment=environment)
+    results = agente.test(total_episodes=config['total_episodes_test'])
+    environment.close()
+    return results
 
 
 def plot_results(rewards_train, rewards_inline_test, epsilons, filter=False, window1=100, window2=5):
@@ -60,9 +113,21 @@ def train_agente(config_file):
     params = config['params']
     agente = AGENTES[config['agente']](environment=environment, params=params)
     print('LET US LEARN NOW!')
+    t0 = time.time()
     rewards_train, rewards_inline_test, epsilons = agente.train(total_episodes=total_episodes_train)
+    tiempo_train = time.time() - t0
     os.makedirs('models', exist_ok=True)
     agente.save_model(filename=model_filename(config))
+    # TEST voraz (ε = 0) y agentes de referencia, y se guarda todo en un JSON
+    results_test = agente.test(total_episodes=config['total_episodes_test'])
+    environment.close()
+    results_aleatorio = test_referencia(Aleatorio, config)
+    results_heuristico = test_referencia(Heuristico, config)
+    filename = save_results(config, rewards_train, rewards_inline_test, epsilons, results_test,
+                            results_aleatorio, results_heuristico, tiempo_train)
+    print('Test voraz:', np.mean(results_test), '+-', np.std(results_test),
+          '| Tiempo de entrenamiento: {0:.1f} s'.format(tiempo_train))
+    print('Resultados guardados en', filename)
     plot_results(rewards_train, rewards_inline_test, epsilons, filter=True)
 
 
