@@ -15,14 +15,19 @@ def plot_results(rewards_test):
     plt.show()
 
 
-def test_agente(config_file):
-    render_mode = None
-    # render_mode = 'human'
+def test_agente(config_file, agente=None, semilla=None, render_mode=None, partidas=None):
+    # render_mode: None (sin ventana) o 'human' (ventana para la demo)
     config = read_config(config_file)
+    # si se indican agente o semilla, sustituyen a los del YAML (así se carga cualquier modelo)
+    if agente is not None:
+        config['agente'] = agente
+    if semilla is not None:
+        config['semilla'] = semilla
     seed = config['semilla']
     random.seed(seed)
     np.random.seed(seed)
-    episodes_test = config['total_episodes_test']
+    # nº de partidas de test: el del YAML, salvo que se indique otro (demo: 2 o 3)
+    episodes_test = config['total_episodes_test'] if partidas is None else partidas
     environment = make_env(params=config['entorno'], render_mode=render_mode)
     environment.reset(seed=seed)
     agente = AGENTES[config['agente']](environment=environment)
@@ -35,6 +40,11 @@ def test_agente(config_file):
 
 
 if __name__ == "__main__":
-    # uso: python buscador_test.py [configs/base.yaml]
+    # uso: python buscador_test.py [config] [agente] [semilla] [human] [partidas]
+    # ej. demo: python buscador_test.py configs/final.yaml expected_sarsa 10 human 2
     config_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join('configs', 'base.yaml')
-    test_agente(config_file)
+    agente = sys.argv[2] if len(sys.argv) > 2 else None
+    semilla = int(sys.argv[3]) if len(sys.argv) > 3 else None
+    render_mode = 'human' if len(sys.argv) > 4 and sys.argv[4] == 'human' else None
+    partidas = int(sys.argv[5]) if len(sys.argv) > 5 else None
+    test_agente(config_file, agente, semilla, render_mode, partidas)
