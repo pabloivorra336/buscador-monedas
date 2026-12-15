@@ -22,8 +22,10 @@ def save_results(results, config):
     """
     now = datetime.datetime.now()
     time_string = now.strftime("%Y%m%d_%H%M%S")
+    # etiqueta opcional del YAML (p. ej. "fino") para no sobrescribir otros barridos
+    etiqueta = '_' + config['etiqueta'] if config.get('etiqueta') else ''
     experiment_filename = os.path.join('results', 'barrido_' + config['agente'] + '_nivel' +
-                                       str(config['entorno']['nivel']) + '_' + time_string + '.json')
+                                       str(config['entorno']['nivel']) + etiqueta + '_' + time_string + '.json')
     experiment_data = {
         "time_string": time_string,
         "experiment_filename": experiment_filename,
@@ -81,8 +83,9 @@ def plot_heatmap(total_results, alphas, gammas, config, n_semillas):
     plt.ylabel("alfa")
     fig.tight_layout()
     os.makedirs('figuras', exist_ok=True)
+    etiqueta = '_' + config['etiqueta'] if config.get('etiqueta') else ''
     plt.savefig(os.path.join('figuras', 'barrido_' + config['agente'] + '_nivel' +
-                             str(config['entorno']['nivel']) + '.png'), dpi=150)
+                             str(config['entorno']['nivel']) + etiqueta + '.png'), dpi=150)
     plt.show()
 
 

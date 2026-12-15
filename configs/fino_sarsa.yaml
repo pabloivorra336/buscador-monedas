@@ -1,0 +1,27 @@
+# Barrido fino α–γ: nivel 2 (umbral de puntos y límite de 50 pasos). Copia de nivel2_sarsa.yaml.
+semilla: 0
+etiqueta: fino            # se añade al nombre del JSON y del PNG (no sobrescribe el barrido grueso)
+
+entorno:
+  nivel: 2
+  limite_pasos: 50        # no llegar a la meta en 50 pasos: -10 y partida truncada
+  umbral_puntos: 5        # meta con puntos >= 5: +10; con menos: -5
+  penalizacion_paso: 0    # 0 o -0.5
+
+agente: sarsa             # qlearning, sarsa o expected_sarsa
+
+params:                   # hiperparámetros del agente
+  alpha: 0.5
+  gamma: 0.99
+  epsilon_max: 1.0
+  epsilon_min: 0.01
+  epsilon_percentage: 0.25
+  training_tests: [100, 10]   # test intermedio cada 100 episodios, con 10 partidas
+
+total_episodes_train: 20000
+total_episodes_test: 100
+
+barrido:                  # solo lo usa buscador_train_opt.py (barrido α–γ)
+  alphas: [0.02, 0.05, 0.1, 0.2, 0.3]
+  gammas: [0.9, 0.95, 0.97, 0.99, 0.995]
+  semillas: [0, 1, 2, 3, 4]
