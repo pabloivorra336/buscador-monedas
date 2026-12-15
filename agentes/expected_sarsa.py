@@ -40,6 +40,10 @@ class ExpectedSARSA():
         epsilons = []
         rewards_train = []
         rewards_inline_test = []
+        # cómo acaba cada episodio: victoria (True/False), puntos y pasos
+        victorias_train = []
+        puntos_train = []
+        pasos_train = []
         avg_window = 500
         test_every, test_episodes = self.training_tests
         # Training loop
@@ -50,6 +54,7 @@ class ExpectedSARSA():
             # Expected SARSA necesita el ε de la política actual en update_q_table
             self.epsilon = epsilon_greedy.epsilon
             total_reward = 0
+            n_steps = 0
             while True:
                 # Epsilon-greedy action selection
                 if epsilon_greedy.random_action():
@@ -59,6 +64,7 @@ class ExpectedSARSA():
                 # Take action, observe new state and reward
                 next_state, reward, terminated, truncated, info = self.env.step(action)
                 total_reward += reward
+                n_steps += 1
                 next_state_d = self.clave_estado(next_state)
                 # Actualiza la tabla
                 done = terminated or truncated
@@ -73,6 +79,9 @@ class ExpectedSARSA():
                 rewards_inline_test.append(np.mean(rewards_test_temp))
 
             rewards_train.append(total_reward)
+            victorias_train.append(info['victoria'])
+            puntos_train.append(info['puntos'])
+            pasos_train.append(n_steps)
             # Reduce epsilon (less exploration, more exploitation as time goes on)
             epsilons.append(epsilon_greedy.epsilon)
             epsilon_greedy.step()
@@ -80,7 +89,7 @@ class ExpectedSARSA():
             pbar.set_postfix(mean_train_reward=np.mean(rewards_train[-avg_window:]),
                              epsilon=epsilon_greedy.epsilon,
                              mean_test_reward=np.mean(rewards_test_temp))
-        return rewards_train, rewards_inline_test, epsilons
+        return rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train, pasos_train
 
     def update_q_table(self, state_d, action, next_state_d, reward, done):
         if not done:

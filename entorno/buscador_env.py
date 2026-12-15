@@ -44,18 +44,24 @@ class BuscadorWrapper(gym.Wrapper):
         self.puntos = 0.0
         obs, info = self.env.reset(**kwargs)
         info['puntos'] = self.puntos
+        info['victoria'] = False
         if self.modo_render == 'human':
             self.render()
         return obs, info
 
     def step(self, action):
         obs, reward_vec, terminated, truncated, info = self.env.step(action)
+        # victoria: llegar a la meta (terminated) con puntos >= umbral (nivel 1: sin umbral).
+        # Si solo se agota el tiempo (truncated sin meta) no es victoria;
+        # si llega a la meta justo en el último paso, sí cuenta.
+        victoria = False
         if terminated:
             # Four Room da [1, 1, 1] en la meta: se sustituye por la recompensa de meta
             if self.nivel >= 2 and self.puntos < self.umbral_puntos:
                 reward = self.recompensa_meta_sin_umbral
             else:
                 reward = self.recompensa_meta
+                victoria = True
         else:
             # vector (oro, cobre, envenenada) -> valor en puntos de la moneda cogida
             reward = float(np.dot(VALORES_MONEDAS, reward_vec))
@@ -65,6 +71,7 @@ class BuscadorWrapper(gym.Wrapper):
                 reward += self.recompensa_tiempo
         reward += self.penalizacion_paso
         info['puntos'] = self.puntos
+        info['victoria'] = victoria
         if self.modo_render == 'human':
             self.render()
         return obs, reward, terminated, truncated, info
@@ -116,6 +123,8 @@ def test_ruta_a_mano(render_mode=None):
         assert reward == reward_esperada, f'Paso {i}: recompensa {reward}, esperada {reward_esperada}'
         # solo el último paso (la meta) acaba la partida
         assert terminated == (i == len(ruta) - 1), f'Paso {i}: terminated={terminated}'
+    # nivel 1: llegar a la meta es victoria (no hay umbral)
+    assert info['victoria']
     print('Ruta a mano OK')
     print('Pasos:', len(ruta), '| Recompensa total:', total_reward, '| Puntos:', info['puntos'],
           '| Estado final:', state)
@@ -125,7 +134,7 @@ def test_ruta_a_mano(render_mode=None):
 def jugar_ruta(ruta, params):
     """
     Juega una ruta de (acción, recompensa esperada) y comprueba cada recompensa con assert.
-    Devuelve la recompensa total, el último terminated/truncated y los puntos.
+    Devuelve la recompensa total, el último terminated/truncated, los puntos y si es victoria.
     """
     environment = make_env(params=params)
     state, info = environment.reset(seed=0)
@@ -138,7 +147,7 @@ def jugar_ruta(ruta, params):
         if i < len(ruta) - 1:
             assert not (terminated or truncated), f'Paso {i}: la partida acaba antes de tiempo'
     environment.close()
-    return total_reward, terminated, truncated, info['puntos']
+    return total_reward, terminated, truncated, info['puntos'], info['victoria']
 
 
 def test_nivel2():
@@ -161,36 +170,36 @@ def test_nivel2():
     # 1) Meta con 5 puntos: rodea la envenenada por (3,4)-(0,4). 36 pasos.
     ruta = tramo + [(2, 0)] + [(1, 0)] * 3 + [(0, 0)]   # -> (0,3)
     ruta += [(0, 10)]                                   # (0,2) meta con umbral +10
-    total, terminated, truncated, puntos = jugar_ruta(ruta, params)
-    assert terminated and puntos == 5 and total == 15
+    total, terminated, truncated, puntos, victoria = jugar_ruta(ruta, params)
+    assert terminated and puntos == 5 and total == 15 and victoria
     print('Meta con umbral OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
 
     # 2) Meta con 0 puntos: pisa la envenenada (2,3). 34 pasos.
     ruta = tramo + [(1, -5)]                            # (2,3) envenenada -5
     ruta += [(1, 0), (1, 0)]                            # -> (0,3)
     ruta += [(0, -5)]                                   # (0,2) meta sin umbral -5
-    total, terminated, truncated, puntos = jugar_ruta(ruta, params)
-    assert terminated and puntos == 0 and total == -5
+    total, terminated, truncated, puntos, victoria = jugar_ruta(ruta, params)
+    assert terminated and puntos == 0 and total == -5 and not victoria
     print('Meta sin umbral OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
 
     # 3) No llega a la meta: 50 pasos chocando con la lava de arriba (no se mueve).
     ruta = [(1, 0)] * 49 + [(1, -10)]                   # paso 50: castigo por tiempo -10
-    total, terminated, truncated, puntos = jugar_ruta(ruta, params)
-    assert truncated and not terminated and total == -10
+    total, terminated, truncated, puntos, victoria = jugar_ruta(ruta, params)
+    assert truncated and not terminated and total == -10 and not victoria
     print('Límite de pasos OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
 
     # 4) Meta justo en el paso 50: 14 pasos chocando con la lava + ruta 1 (36 pasos).
     #    TimeLimit marca terminated y truncated a la vez; cuenta como meta (+10, sin el -10).
     ruta = [(1, 0)] * 14 + tramo + [(2, 0)] + [(1, 0)] * 3 + [(0, 0)] + [(0, 10)]
-    total, terminated, truncated, puntos = jugar_ruta(ruta, params)
-    assert len(ruta) == 50 and terminated and truncated and total == 15
+    total, terminated, truncated, puntos, victoria = jugar_ruta(ruta, params)
+    assert len(ruta) == 50 and terminated and truncated and total == 15 and victoria
     print('Meta en el paso 50 OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
 
     # 5) Ruta 1 con penalización por paso -0.5: cada recompensa baja 0.5.
     ruta = tramo + [(2, 0)] + [(1, 0)] * 3 + [(0, 0)] + [(0, 10)]
     ruta = [(action, reward - 0.5) for action, reward in ruta]
     params_pen = dict(params, penalizacion_paso=-0.5)
-    total, terminated, truncated, puntos = jugar_ruta(ruta, params_pen)
+    total, terminated, truncated, puntos, victoria = jugar_ruta(ruta, params_pen)
     assert terminated and total == 15 - 0.5 * len(ruta)
     print('Penalización por paso OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
 
