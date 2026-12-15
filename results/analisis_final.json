@@ -10,14 +10,21 @@
   "metodos": {
     "qlearning": {
       "resumen": {
+        "alpha": 0.05,
+        "gamma": 0.97,
         "n_semillas": 10,
         "test_media": 16.5,
         "test_std": 0.8498365855987975,
         "test_min": 16.0,
         "test_max": 18.0,
         "semillas_que_ganan_test": 10,
+        "partidas_test": 1000,
+        "partidas_ganadas_test": 1000,
         "exito_final_train_media": 0.991,
+        "exito_tramo_train_media": 0.9180999999999999,
         "episodio_umbral_mediana": 4377.0,
+        "episodio_umbral_min": 2726,
+        "episodio_umbral_max": 11684,
         "semillas_sin_umbral": 0,
         "tiempo_train_medio_s": 20.589758443832398
       },
@@ -28,6 +35,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.99,
+          "exito_tramo_train": 0.5852,
           "episodio_umbral": 11684,
           "tiempo_train_s": 24.859132051467896
         },
@@ -37,6 +45,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.99,
+          "exito_tramo_train": 0.9868,
           "episodio_umbral": 3244,
           "tiempo_train_s": 20.915819883346558
         },
@@ -46,6 +55,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 1.0,
+          "exito_tramo_train": 0.9924,
           "episodio_umbral": 2726,
           "tiempo_train_s": 15.444542407989502
         },
@@ -55,6 +65,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 1.0,
+          "exito_tramo_train": 0.987,
           "episodio_umbral": 3019,
           "tiempo_train_s": 13.71780514717102
         },
@@ -64,6 +75,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.96,
+          "exito_tramo_train": 0.952,
           "episodio_umbral": 4139,
           "tiempo_train_s": 14.345509052276611
         },
@@ -73,6 +85,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.98,
+          "exito_tramo_train": 0.9936,
           "episodio_umbral": 4809,
           "tiempo_train_s": 30.038779258728027
         },
@@ -82,6 +95,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 1.0,
+          "exito_tramo_train": 0.991,
           "episodio_umbral": 4034,
           "tiempo_train_s": 37.40980005264282
         },
@@ -91,6 +105,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 1.0,
+          "exito_tramo_train": 0.9908,
           "episodio_umbral": 7658,
           "tiempo_train_s": 14.301725149154663
         },
@@ -100,6 +115,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.99,
+          "exito_tramo_train": 0.7546,
           "episodio_umbral": 4615,
           "tiempo_train_s": 19.110703706741333
         },
@@ -109,6 +125,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 1.0,
+          "exito_tramo_train": 0.9476,
           "episodio_umbral": 5717,
           "tiempo_train_s": 15.753767728805542
         }
@@ -116,14 +133,21 @@
     },
     "sarsa": {
       "resumen": {
+        "alpha": 0.02,
+        "gamma": 0.99,
         "n_semillas": 10,
         "test_media": 16.6,
         "test_std": 0.9660917830792958,
         "test_min": 16.0,
         "test_max": 18.0,
         "semillas_que_ganan_test": 10,
+        "partidas_test": 1000,
+        "partidas_ganadas_test": 1000,
         "exito_final_train_media": 0.99,
+        "exito_tramo_train_media": 0.9892200000000001,
         "episodio_umbral_mediana": 3306.0,
+        "episodio_umbral_min": 2497,
+        "episodio_umbral_max": 6679,
         "semillas_sin_umbral": 0,
         "tiempo_train_medio_s": 12.106883358955383
       },
@@ -134,6 +158,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.99,
+          "exito_tramo_train": 0.9854,
           "episodio_umbral": 3280,
           "tiempo_train_s": 12.75087571144104
         },
@@ -143,6 +168,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.98,
+          "exito_tramo_train": 0.989,
           "episodio_umbral": 5570,
           "tiempo_train_s": 12.246588230133057
         },
@@ -152,6 +178,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 1.0,
+          "exito_tramo_train": 0.9868,
           "episodio_umbral": 3332,
           "tiempo_train_s": 15.471702575683594
         },
@@ -161,6 +188,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 1.0,
+          "exito_tramo_train": 0.9962,
           "episodio_umbral": 4893,
           "tiempo_train_s": 11.036900281906128
         },
@@ -170,6 +198,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.99,
+          "exito_tramo_train": 0.9862,
           "episodio_umbral": 2659,
           "tiempo_train_s": 12.272976160049438
         },
@@ -179,6 +208,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.98,
+          "exito_tramo_train": 0.9848,
           "episodio_umbral": 4572,
           "tiempo_train_s": 12.18014669418335
         },
@@ -188,6 +218,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.99,
+          "exito_tramo_train": 0.9888,
           "episodio_umbral": 2497,
           "tiempo_train_s": 11.402098655700684
         },
@@ -197,6 +228,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.99,
+          "exito_tramo_train": 0.9928,
           "episodio_umbral": 6679,
           "tiempo_train_s": 12.137551307678223
         },
@@ -206,6 +238,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.98,
+          "exito_tramo_train": 0.9922,
           "episodio_umbral": 3237,
           "tiempo_train_s": 10.682934999465942
         },
@@ -215,6 +248,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 1.0,
+          "exito_tramo_train": 0.99,
           "episodio_umbral": 2648,
           "tiempo_train_s": 10.887058973312378
         }
@@ -222,14 +256,21 @@
     },
     "expected_sarsa": {
       "resumen": {
+        "alpha": 0.02,
+        "gamma": 0.9,
         "n_semillas": 10,
         "test_media": 14.8,
         "test_std": 6.0332412515993425,
         "test_min": -2.0,
         "test_max": 19.0,
         "semillas_que_ganan_test": 9,
+        "partidas_test": 1000,
+        "partidas_ganadas_test": 900,
         "exito_final_train_media": 0.834,
+        "exito_tramo_train_media": 0.83248,
         "episodio_umbral_mediana": 3167.0,
+        "episodio_umbral_min": 2336,
+        "episodio_umbral_max": 6594,
         "semillas_sin_umbral": 1,
         "tiempo_train_medio_s": 21.04563283920288
       },
@@ -240,6 +281,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.72,
+          "exito_tramo_train": 0.6936,
           "episodio_umbral": 6272,
           "tiempo_train_s": 18.74061393737793
         },
@@ -249,6 +291,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.99,
+          "exito_tramo_train": 0.9904,
           "episodio_umbral": 3488,
           "tiempo_train_s": 20.62117052078247
         },
@@ -258,6 +301,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.99,
+          "exito_tramo_train": 0.9922,
           "episodio_umbral": 3167,
           "tiempo_train_s": 21.319311380386353
         },
@@ -267,6 +311,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.98,
+          "exito_tramo_train": 0.9946,
           "episodio_umbral": 3018,
           "tiempo_train_s": 20.399827480316162
         },
@@ -276,6 +321,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 1.0,
+          "exito_tramo_train": 0.993,
           "episodio_umbral": 2900,
           "tiempo_train_s": 21.41748046875
         },
@@ -285,6 +331,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.98,
+          "exito_tramo_train": 0.9944,
           "episodio_umbral": 2471,
           "tiempo_train_s": 21.339069366455078
         },
@@ -294,6 +341,7 @@
           "test_tasa_victorias": 0.0,
           "gana_test": false,
           "exito_final_train": 0.0,
+          "exito_tramo_train": 0.0,
           "episodio_umbral": null,
           "tiempo_train_s": 24.251479625701904
         },
@@ -303,6 +351,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.99,
+          "exito_tramo_train": 0.9854,
           "episodio_umbral": 5324,
           "tiempo_train_s": 20.19223403930664
         },
@@ -312,6 +361,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 1.0,
+          "exito_tramo_train": 0.992,
           "episodio_umbral": 2336,
           "tiempo_train_s": 19.695566654205322
         },
@@ -321,6 +371,7 @@
           "test_tasa_victorias": 1.0,
           "gana_test": true,
           "exito_final_train": 0.69,
+          "exito_tramo_train": 0.6892,
           "episodio_umbral": 6594,
           "tiempo_train_s": 22.47957491874695
         }
