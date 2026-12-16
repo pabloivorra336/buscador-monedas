@@ -1,0 +1,45 @@
+# SOLO para VER al agente con buscador_test.py (caso 3). NO es un experimento: no entrenar con él.
+# Caso 3: nivel 2, penalización por paso -0.25 y SIN lava mortal.
+# Es una copia de configs/penalizacion.yaml con penalizacion_paso fijado a -0.25, la lista
+# semillas cambiada por semilla: 10 y la subcarpeta del modelo ya entrenado por buscador_penalizacion.py.
+# Uso:
+#   conda run -n buscador --no-capture-output python buscador_test.py configs\penalizacion_test.yaml qlearning 10 human 1
+semilla: 10
+subcarpeta: penalizacion/paso_-0.25   # modelos en models/penalizacion/paso_-0.25/
+
+entorno:
+  nivel: 2
+  limite_pasos: 50        # no llegar a la meta en 50 pasos: -10 y partida truncada
+  umbral_puntos: 5        # meta con puntos >= 5: +10; con menos: -5
+  penalizacion_paso: -0.25   # cada paso resta 0.25
+  lava_mortal: false      # la lava es pared de Four Room
+
+agentes:                  # hiperparámetros de cada agente (los de final.yaml)
+  qlearning:
+    params:
+      alpha: 0.05
+      gamma: 0.97
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]   # test intermedio cada 100 episodios, con 10 partidas
+  sarsa:
+    params:
+      alpha: 0.02
+      gamma: 0.99
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]
+  expected_sarsa:
+    params:
+      alpha: 0.02
+      gamma: 0.9
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]
+
+total_episodes_train: 20000
+total_episodes_test: 100
+# modelos: models/penalizacion/paso_-0.25/qtable_<agente>_nivel2_semilla<s>.pkl
