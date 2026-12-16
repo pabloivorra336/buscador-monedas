@@ -37,6 +37,8 @@ class SARSA():
         """
         if epsilon_greedy.random_action():
             return self.env.action_space.sample()  # Explore
+        # En empates np.argmax elige la primera acción (0 = izquierda),
+        # sobre todo en estados sin visitar, donde Q vale 0
         return np.argmax(self.q_table[state_d])  # Exploit
 
     def train(self, total_episodes):
@@ -70,6 +72,8 @@ class SARSA():
                 # SARSA: la acción siguiente se elige con la misma ε-greedy ANTES de actualizar
                 next_action = self.choose_action(next_state_d, epsilon_greedy)
                 # Actualiza la tabla
+                # Tiempo agotado (truncated) se trata como terminal, Q(s')=0, aunque el estado no incluye
+                # los pasos restantes. Es una limitación conocida.
                 done = terminated or truncated
                 self.update_q_table(state_d, action, next_state_d, next_action, reward, done)
                 if done:
@@ -89,7 +93,7 @@ class SARSA():
             # Reduce epsilon (less exploration, more exploitation as time goes on)
             epsilons.append(epsilon_greedy.epsilon)
             epsilon_greedy.step()
-            # Añade información a la barra (corregido: media de rewards_train, no de total_reward)
+            # Añade información a la barra: media móvil de las últimas 500 recompensas de entrenamiento
             pbar.set_postfix(mean_train_reward=np.mean(rewards_train[-avg_window:]),
                              epsilon=epsilon_greedy.epsilon,
                              mean_test_reward=np.mean(rewards_test_temp))
@@ -115,6 +119,8 @@ class SARSA():
             total_reward = 0
             while True:
                 # Greedy action selection
+                # En empates np.argmax elige la primera acción (0 = izquierda),
+                # sobre todo en estados sin visitar, donde Q vale 0
                 action = np.argmax(self.q_table[state_d])  # Exploit
                 # Take action, observe new state and reward
                 next_state, reward, terminated, truncated, info = self.env.step(action)

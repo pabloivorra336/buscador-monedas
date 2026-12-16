@@ -54,6 +54,8 @@ class QLearning():
                 if epsilon_greedy.random_action():
                     action = self.env.action_space.sample()  # Explore
                 else:
+                    # En empates np.argmax elige la primera acción (0 = izquierda),
+                    # sobre todo en estados sin visitar, donde Q vale 0
                     action = np.argmax(self.q_table[state_d])  # Exploit
                 # Take action, observe new state and reward
                 next_state, reward, terminated, truncated, info = self.env.step(action)
@@ -61,6 +63,8 @@ class QLearning():
                 n_steps += 1
                 next_state_d = self.clave_estado(next_state)
                 # Actualiza la tabla
+                # Tiempo agotado (truncated) se trata como terminal, Q(s')=0, aunque el estado no incluye
+                # los pasos restantes. Es una limitación conocida.
                 done = terminated or truncated
                 self.update_q_table(state_d, action, next_state_d, reward, done)
                 if done:
@@ -79,7 +83,7 @@ class QLearning():
             # Reduce epsilon (less exploration, more exploitation as time goes on)
             epsilons.append(epsilon_greedy.epsilon)
             epsilon_greedy.step()
-            # Añade información a la barra (corregido: media de rewards_train, no de total_reward)
+            # Añade información a la barra: media móvil de las últimas 500 recompensas de entrenamiento
             pbar.set_postfix(mean_train_reward=np.mean(rewards_train[-avg_window:]),
                              epsilon=epsilon_greedy.epsilon,
                              mean_test_reward=np.mean(rewards_test_temp))
@@ -105,6 +109,8 @@ class QLearning():
             total_reward = 0
             while True:
                 # Greedy action selection
+                # En empates np.argmax elige la primera acción (0 = izquierda),
+                # sobre todo en estados sin visitar, donde Q vale 0
                 action = np.argmax(self.q_table[state_d])  # Exploit
                 # Take action, observe new state and reward
                 next_state, reward, terminated, truncated, info = self.env.step(action)

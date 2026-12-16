@@ -14,7 +14,8 @@ class BuscadorWrapper(gym.Wrapper):
     Nivel 2: además, umbral de puntos y castigo por tiempo:
         - meta con puntos >= umbral: +10; con menos: recompensa_meta_sin_umbral (-5)
         - acabar los pasos sin llegar a la meta: recompensa_tiempo (-10), truncada
-    Todos los niveles: penalizacion_paso (0 o -0.5) en cada paso.
+    Todos los niveles: penalizacion_paso en cada paso (0 por defecto;
+        en el estudio extra se usan 0, -0.05, -0.1, -0.25 y -0.5).
     """
     def __init__(self, environment, params={}, render_mode=None):
         super().__init__(environment)
