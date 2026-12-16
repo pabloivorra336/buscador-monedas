@@ -1,0 +1,384 @@
+{
+  "definicion": "Estado visitado = estado (fila, columna, monedas) con algún valor de acción distinto de cero en la Q-table final, excluyendo los estados de la meta.",
+  "cota_inferior": "Es una cota inferior: un estado visitado con todos sus valores exactamente a cero no se cuenta.",
+  "nota_len_q_table": "len(q_table) sobrecuenta: el defaultdict crea entradas (todo ceros) al consultar estados, e incluye estados de la meta.",
+  "conjunto_referencia": {
+    "definicion": "estados (casilla, monedas) alcanzables en <= 50 pasos, sin la meta (bfs de optimo_exacto.py)",
+    "tamano": 6893
+  },
+  "archivos": [
+    "models\\qtable_qlearning_nivel2_semilla10.pkl",
+    "models\\qtable_qlearning_nivel2_semilla11.pkl",
+    "models\\qtable_qlearning_nivel2_semilla12.pkl",
+    "models\\qtable_qlearning_nivel2_semilla13.pkl",
+    "models\\qtable_qlearning_nivel2_semilla14.pkl",
+    "models\\qtable_qlearning_nivel2_semilla15.pkl",
+    "models\\qtable_qlearning_nivel2_semilla16.pkl",
+    "models\\qtable_qlearning_nivel2_semilla17.pkl",
+    "models\\qtable_qlearning_nivel2_semilla18.pkl",
+    "models\\qtable_qlearning_nivel2_semilla19.pkl",
+    "models\\qtable_sarsa_nivel2_semilla10.pkl",
+    "models\\qtable_sarsa_nivel2_semilla11.pkl",
+    "models\\qtable_sarsa_nivel2_semilla12.pkl",
+    "models\\qtable_sarsa_nivel2_semilla13.pkl",
+    "models\\qtable_sarsa_nivel2_semilla14.pkl",
+    "models\\qtable_sarsa_nivel2_semilla15.pkl",
+    "models\\qtable_sarsa_nivel2_semilla16.pkl",
+    "models\\qtable_sarsa_nivel2_semilla17.pkl",
+    "models\\qtable_sarsa_nivel2_semilla18.pkl",
+    "models\\qtable_sarsa_nivel2_semilla19.pkl",
+    "models\\qtable_expected_sarsa_nivel2_semilla10.pkl",
+    "models\\qtable_expected_sarsa_nivel2_semilla11.pkl",
+    "models\\qtable_expected_sarsa_nivel2_semilla12.pkl",
+    "models\\qtable_expected_sarsa_nivel2_semilla13.pkl",
+    "models\\qtable_expected_sarsa_nivel2_semilla14.pkl",
+    "models\\qtable_expected_sarsa_nivel2_semilla15.pkl",
+    "models\\qtable_expected_sarsa_nivel2_semilla16.pkl",
+    "models\\qtable_expected_sarsa_nivel2_semilla17.pkl",
+    "models\\qtable_expected_sarsa_nivel2_semilla18.pkl",
+    "models\\qtable_expected_sarsa_nivel2_semilla19.pkl"
+  ],
+  "por_semilla": [
+    {
+      "metodo": "qlearning",
+      "semilla": 10,
+      "archivo": "models\\qtable_qlearning_nivel2_semilla10.pkl",
+      "visitados": 370,
+      "proporcion": 0.053677643986653124,
+      "len_q_table": 402,
+      "entradas_todo_ceros": 32,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "qlearning",
+      "semilla": 11,
+      "archivo": "models\\qtable_qlearning_nivel2_semilla11.pkl",
+      "visitados": 263,
+      "proporcion": 0.038154649644566954,
+      "len_q_table": 316,
+      "entradas_todo_ceros": 53,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "qlearning",
+      "semilla": 12,
+      "archivo": "models\\qtable_qlearning_nivel2_semilla12.pkl",
+      "visitados": 247,
+      "proporcion": 0.0358334542289279,
+      "len_q_table": 269,
+      "entradas_todo_ceros": 22,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "qlearning",
+      "semilla": 13,
+      "archivo": "models\\qtable_qlearning_nivel2_semilla13.pkl",
+      "visitados": 315,
+      "proporcion": 0.04569853474539388,
+      "len_q_table": 360,
+      "entradas_todo_ceros": 45,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "qlearning",
+      "semilla": 14,
+      "archivo": "models\\qtable_qlearning_nivel2_semilla14.pkl",
+      "visitados": 304,
+      "proporcion": 0.04410271289714203,
+      "len_q_table": 356,
+      "entradas_todo_ceros": 52,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "qlearning",
+      "semilla": 15,
+      "archivo": "models\\qtable_qlearning_nivel2_semilla15.pkl",
+      "visitados": 321,
+      "proporcion": 0.046568983026258524,
+      "len_q_table": 359,
+      "entradas_todo_ceros": 38,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "qlearning",
+      "semilla": 16,
+      "archivo": "models\\qtable_qlearning_nivel2_semilla16.pkl",
+      "visitados": 353,
+      "proporcion": 0.05121137385753663,
+      "len_q_table": 400,
+      "entradas_todo_ceros": 47,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "qlearning",
+      "semilla": 17,
+      "archivo": "models\\qtable_qlearning_nivel2_semilla17.pkl",
+      "visitados": 378,
+      "proporcion": 0.054838241694472656,
+      "len_q_table": 428,
+      "entradas_todo_ceros": 50,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "qlearning",
+      "semilla": 18,
+      "archivo": "models\\qtable_qlearning_nivel2_semilla18.pkl",
+      "visitados": 436,
+      "proporcion": 0.06325257507616422,
+      "len_q_table": 488,
+      "entradas_todo_ceros": 52,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "qlearning",
+      "semilla": 19,
+      "archivo": "models\\qtable_qlearning_nivel2_semilla19.pkl",
+      "visitados": 324,
+      "proporcion": 0.04700420716669085,
+      "len_q_table": 376,
+      "entradas_todo_ceros": 52,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "sarsa",
+      "semilla": 10,
+      "archivo": "models\\qtable_sarsa_nivel2_semilla10.pkl",
+      "visitados": 376,
+      "proporcion": 0.05454809226751777,
+      "len_q_table": 443,
+      "entradas_todo_ceros": 67,
+      "entradas_meta": 7
+    },
+    {
+      "metodo": "sarsa",
+      "semilla": 11,
+      "archivo": "models\\qtable_sarsa_nivel2_semilla11.pkl",
+      "visitados": 386,
+      "proporcion": 0.05599883940229218,
+      "len_q_table": 451,
+      "entradas_todo_ceros": 65,
+      "entradas_meta": 5
+    },
+    {
+      "metodo": "sarsa",
+      "semilla": 12,
+      "archivo": "models\\qtable_sarsa_nivel2_semilla12.pkl",
+      "visitados": 303,
+      "proporcion": 0.043957638183664584,
+      "len_q_table": 365,
+      "entradas_todo_ceros": 62,
+      "entradas_meta": 4
+    },
+    {
+      "metodo": "sarsa",
+      "semilla": 13,
+      "archivo": "models\\qtable_sarsa_nivel2_semilla13.pkl",
+      "visitados": 315,
+      "proporcion": 0.04569853474539388,
+      "len_q_table": 373,
+      "entradas_todo_ceros": 58,
+      "entradas_meta": 3
+    },
+    {
+      "metodo": "sarsa",
+      "semilla": 14,
+      "archivo": "models\\qtable_sarsa_nivel2_semilla14.pkl",
+      "visitados": 326,
+      "proporcion": 0.047294356593645726,
+      "len_q_table": 381,
+      "entradas_todo_ceros": 55,
+      "entradas_meta": 2
+    },
+    {
+      "metodo": "sarsa",
+      "semilla": 15,
+      "archivo": "models\\qtable_sarsa_nivel2_semilla15.pkl",
+      "visitados": 328,
+      "proporcion": 0.04758450602060061,
+      "len_q_table": 372,
+      "entradas_todo_ceros": 44,
+      "entradas_meta": 3
+    },
+    {
+      "metodo": "sarsa",
+      "semilla": 16,
+      "archivo": "models\\qtable_sarsa_nivel2_semilla16.pkl",
+      "visitados": 309,
+      "proporcion": 0.04482808646452923,
+      "len_q_table": 358,
+      "entradas_todo_ceros": 49,
+      "entradas_meta": 3
+    },
+    {
+      "metodo": "sarsa",
+      "semilla": 17,
+      "archivo": "models\\qtable_sarsa_nivel2_semilla17.pkl",
+      "visitados": 390,
+      "proporcion": 0.05657913825620194,
+      "len_q_table": 461,
+      "entradas_todo_ceros": 71,
+      "entradas_meta": 4
+    },
+    {
+      "metodo": "sarsa",
+      "semilla": 18,
+      "archivo": "models\\qtable_sarsa_nivel2_semilla18.pkl",
+      "visitados": 349,
+      "proporcion": 0.05063107500362687,
+      "len_q_table": 404,
+      "entradas_todo_ceros": 55,
+      "entradas_meta": 3
+    },
+    {
+      "metodo": "sarsa",
+      "semilla": 19,
+      "archivo": "models\\qtable_sarsa_nivel2_semilla19.pkl",
+      "visitados": 325,
+      "proporcion": 0.04714928188016829,
+      "len_q_table": 364,
+      "entradas_todo_ceros": 39,
+      "entradas_meta": 2
+    },
+    {
+      "metodo": "expected_sarsa",
+      "semilla": 10,
+      "archivo": "models\\qtable_expected_sarsa_nivel2_semilla10.pkl",
+      "visitados": 418,
+      "proporcion": 0.060641230233570285,
+      "len_q_table": 458,
+      "entradas_todo_ceros": 40,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "expected_sarsa",
+      "semilla": 11,
+      "archivo": "models\\qtable_expected_sarsa_nivel2_semilla11.pkl",
+      "visitados": 321,
+      "proporcion": 0.046568983026258524,
+      "len_q_table": 360,
+      "entradas_todo_ceros": 39,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "expected_sarsa",
+      "semilla": 12,
+      "archivo": "models\\qtable_expected_sarsa_nivel2_semilla12.pkl",
+      "visitados": 299,
+      "proporcion": 0.04337733932975482,
+      "len_q_table": 322,
+      "entradas_todo_ceros": 23,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "expected_sarsa",
+      "semilla": 13,
+      "archivo": "models\\qtable_expected_sarsa_nivel2_semilla13.pkl",
+      "visitados": 315,
+      "proporcion": 0.04569853474539388,
+      "len_q_table": 350,
+      "entradas_todo_ceros": 35,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "expected_sarsa",
+      "semilla": 14,
+      "archivo": "models\\qtable_expected_sarsa_nivel2_semilla14.pkl",
+      "visitados": 281,
+      "proporcion": 0.04076599448716089,
+      "len_q_table": 302,
+      "entradas_todo_ceros": 21,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "expected_sarsa",
+      "semilla": 15,
+      "archivo": "models\\qtable_expected_sarsa_nivel2_semilla15.pkl",
+      "visitados": 265,
+      "proporcion": 0.03844479907152183,
+      "len_q_table": 291,
+      "entradas_todo_ceros": 26,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "expected_sarsa",
+      "semilla": 16,
+      "archivo": "models\\qtable_expected_sarsa_nivel2_semilla16.pkl",
+      "visitados": 296,
+      "proporcion": 0.0429421151893225,
+      "len_q_table": 327,
+      "entradas_todo_ceros": 31,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "expected_sarsa",
+      "semilla": 17,
+      "archivo": "models\\qtable_expected_sarsa_nivel2_semilla17.pkl",
+      "visitados": 359,
+      "proporcion": 0.052081822138401276,
+      "len_q_table": 385,
+      "entradas_todo_ceros": 26,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "expected_sarsa",
+      "semilla": 18,
+      "archivo": "models\\qtable_expected_sarsa_nivel2_semilla18.pkl",
+      "visitados": 327,
+      "proporcion": 0.04743943130712317,
+      "len_q_table": 360,
+      "entradas_todo_ceros": 33,
+      "entradas_meta": 0
+    },
+    {
+      "metodo": "expected_sarsa",
+      "semilla": 19,
+      "archivo": "models\\qtable_expected_sarsa_nivel2_semilla19.pkl",
+      "visitados": 381,
+      "proporcion": 0.05527346583490498,
+      "len_q_table": 422,
+      "entradas_todo_ceros": 41,
+      "entradas_meta": 0
+    }
+  ],
+  "resumen_por_metodo": {
+    "qlearning": {
+      "semillas": 10,
+      "visitados_media": 331.1,
+      "visitados_mediana": 322.5,
+      "visitados_min": 247,
+      "visitados_max": 436,
+      "proporcion_media": 0.048034237632380676,
+      "proporcion_min": 0.0358334542289279,
+      "proporcion_max": 0.06325257507616422,
+      "len_q_table_media": 375.4,
+      "entradas_todo_ceros_media": 44.3,
+      "entradas_meta_media": 0.0
+    },
+    "sarsa": {
+      "semillas": 10,
+      "visitados_media": 340.7,
+      "visitados_mediana": 327.0,
+      "visitados_min": 303,
+      "visitados_max": 390,
+      "proporcion_media": 0.04942695488176411,
+      "proporcion_min": 0.043957638183664584,
+      "proporcion_max": 0.05657913825620194,
+      "len_q_table_media": 397.2,
+      "entradas_todo_ceros_media": 56.5,
+      "entradas_meta_media": 3.6
+    },
+    "expected_sarsa": {
+      "semillas": 10,
+      "visitados_media": 326.2,
+      "visitados_mediana": 318.0,
+      "visitados_min": 265,
+      "visitados_max": 418,
+      "proporcion_media": 0.04732337153634122,
+      "proporcion_min": 0.03844479907152183,
+      "proporcion_max": 0.060641230233570285,
+      "len_q_table_media": 357.7,
+      "entradas_todo_ceros_media": 31.5,
+      "entradas_meta_media": 0.0
+    }
+  }
+}
