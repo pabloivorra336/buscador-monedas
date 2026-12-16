@@ -1,0 +1,2742 @@
+{
+  "criterios": {
+    "tramo": 500,
+    "umbral": "episodio_hasta_umbral de analisis_final.py (>= 0.8 en ventana de 100)",
+    "comprobacion": "rewards_test todas iguales y |recompensa - media(rewards_test)| <= 1e-09; jugar_partida_lava y jugar_partida_voraz coinciden",
+    "a3": "copia dict de la tabla justo después de read_model; 'clave in tabla' sin leer q_table[clave]",
+    "b1": "lava si lava_train; victoria si victorias_train; si no, recompensa - puntos: -10 tiempo agotado, -5 meta sin umbral",
+    "b2": "antes: episodios e-1000..e-1; después: e..e+999",
+    "flechas_mapa": "última acción tomada en cada casilla visitada (< izquierda, ^ arriba, > derecha, v abajo)",
+    "no_se_afirma": "nada sobre la tabla Q a mitad del entrenamiento ni sobre causas; solo descripción"
+  },
+  "caso_a": {
+    "json": "results\\train_expected_sarsa_nivel2_semilla16_20261215_145550.json",
+    "a1_tramos": [
+      {
+        "inicio": 1,
+        "fin": 500,
+        "victorias": 0.0,
+        "recompensa_media": -8.266
+      },
+      {
+        "inicio": 501,
+        "fin": 1000,
+        "victorias": 0.0,
+        "recompensa_media": -6.176
+      },
+      {
+        "inicio": 1001,
+        "fin": 1500,
+        "victorias": 0.0,
+        "recompensa_media": -5.384
+      },
+      {
+        "inicio": 1501,
+        "fin": 2000,
+        "victorias": 0.0,
+        "recompensa_media": -4.414
+      },
+      {
+        "inicio": 2001,
+        "fin": 2500,
+        "victorias": 0.0,
+        "recompensa_media": -2.238
+      },
+      {
+        "inicio": 2501,
+        "fin": 3000,
+        "victorias": 0.0,
+        "recompensa_media": -2.144
+      },
+      {
+        "inicio": 3001,
+        "fin": 3500,
+        "victorias": 0.0,
+        "recompensa_media": -1.6
+      },
+      {
+        "inicio": 3501,
+        "fin": 4000,
+        "victorias": 0.0,
+        "recompensa_media": -1.51
+      },
+      {
+        "inicio": 4001,
+        "fin": 4500,
+        "victorias": 0.0,
+        "recompensa_media": -1.64
+      },
+      {
+        "inicio": 4501,
+        "fin": 5000,
+        "victorias": 0.0,
+        "recompensa_media": -1.572
+      },
+      {
+        "inicio": 5001,
+        "fin": 5500,
+        "victorias": 0.0,
+        "recompensa_media": -2.2
+      },
+      {
+        "inicio": 5501,
+        "fin": 6000,
+        "victorias": 0.0,
+        "recompensa_media": -2.13
+      },
+      {
+        "inicio": 6001,
+        "fin": 6500,
+        "victorias": 0.0,
+        "recompensa_media": -2.054
+      },
+      {
+        "inicio": 6501,
+        "fin": 7000,
+        "victorias": 0.0,
+        "recompensa_media": -1.964
+      },
+      {
+        "inicio": 7001,
+        "fin": 7500,
+        "victorias": 0.0,
+        "recompensa_media": -1.026
+      },
+      {
+        "inicio": 7501,
+        "fin": 8000,
+        "victorias": 0.0,
+        "recompensa_media": -2.03
+      },
+      {
+        "inicio": 8001,
+        "fin": 8500,
+        "victorias": 0.0,
+        "recompensa_media": -2.228
+      },
+      {
+        "inicio": 8501,
+        "fin": 9000,
+        "victorias": 0.0,
+        "recompensa_media": -3.15
+      },
+      {
+        "inicio": 9001,
+        "fin": 9500,
+        "victorias": 0.0,
+        "recompensa_media": -1.95
+      },
+      {
+        "inicio": 9501,
+        "fin": 10000,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 10001,
+        "fin": 10500,
+        "victorias": 0.0,
+        "recompensa_media": -2.732
+      },
+      {
+        "inicio": 10501,
+        "fin": 11000,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 11001,
+        "fin": 11500,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 11501,
+        "fin": 12000,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 12001,
+        "fin": 12500,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 12501,
+        "fin": 13000,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 13001,
+        "fin": 13500,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 13501,
+        "fin": 14000,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 14001,
+        "fin": 14500,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 14501,
+        "fin": 15000,
+        "victorias": 0.0,
+        "recompensa_media": -2.018
+      },
+      {
+        "inicio": 15001,
+        "fin": 15500,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 15501,
+        "fin": 16000,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 16001,
+        "fin": 16500,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 16501,
+        "fin": 17000,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 17001,
+        "fin": 17500,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 17501,
+        "fin": 18000,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 18001,
+        "fin": 18500,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 18501,
+        "fin": 19000,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 19001,
+        "fin": 19500,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      },
+      {
+        "inicio": 19501,
+        "fin": 20000,
+        "victorias": 0.0,
+        "recompensa_media": -2.0
+      }
+    ],
+    "a1_episodio_umbral": null,
+    "a1_tramo_max_victorias": {
+      "inicio": 1,
+      "fin": 500,
+      "victorias": 0.0,
+      "recompensa_media": -8.266
+    },
+    "a2_partida": {
+      "semilla": 16,
+      "json": "results\\train_expected_sarsa_nivel2_semilla16_20261215_145550.json",
+      "modelo": "models\\qtable_expected_sarsa_nivel2_semilla16.pkl",
+      "pasos": 50,
+      "puntos": 8.0,
+      "recompensa": -2.0,
+      "final": "tiempo_agotado",
+      "media_rewards_test": -2.0,
+      "coincide_con_test": true,
+      "posiciones": [
+        [
+          17,
+          3
+        ],
+        [
+          17,
+          2
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "acciones": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "mapa_texto": [
+        " 0 LLM..L",
+        " 1 O.L..L",
+        " 2 L.LV.L",
+        " 3 L....L",
+        " 4 LLL.LL",
+        " 5 C...LL",
+        " 6 LL.L>>",
+        " 7 >>vL^L",
+        " 8 ^LvL^L",
+        " 9 ^L>>^L",
+        "10 ^LLL.L",
+        "11 ^<<LV.",
+        "12 .L^L..",
+        "13 .L^<.L",
+        "14 LLL^LL",
+        "15 >>>^<<",
+        "16 LL^L.L",
+        "17 ..^<.."
+      ],
+      "casillas_repetidas": {
+        "15,2": 2,
+        "15,1": 2,
+        "15,3": 2,
+        "15,4": 2,
+        "6,5": 18
+      },
+      "bucle": {
+        "paso": 35,
+        "repite_paso": 34,
+        "estado": [
+          6,
+          5,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "a3": {
+      "pasos": 50,
+      "no_en_tabla": 0,
+      "en_tabla_todos_iguales": 0,
+      "en_tabla_empate_maximo": 0,
+      "detalle": [
+        {
+          "paso": 1,
+          "estado": [
+            17,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "en_tabla": true,
+          "q": [
+            2.4663414428817014,
+            1.935107770642323,
+            0.34893203962074565,
+            1.8421579426814707
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 2,
+          "estado": [
+            17,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "en_tabla": true,
+          "q": [
+            1.4207784793482525,
+            2.7478506708526695,
+            1.8639547158537055,
+            1.9874533071424807
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 3,
+          "estado": [
+            16,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "en_tabla": true,
+          "q": [
+            2.4250973963204894,
+            3.05881905055578,
+            2.4215210828661315,
+            2.0836192259755943
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 4,
+          "estado": [
+            15,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "en_tabla": true,
+          "q": [
+            3.4065667452032864,
+            2.6986532207357277,
+            1.9536708266388787,
+            2.432794313563686
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 5,
+          "estado": [
+            15,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "en_tabla": true,
+          "q": [
+            3.791033157942956,
+            3.122293866279826,
+            2.7622525286906825,
+            3.1271036989178005
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 6,
+          "estado": [
+            15,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "en_tabla": true,
+          "q": [
+            0.5722610535944005,
+            0.579726157947146,
+            0.8811628817898192,
+            0.6133895301071075
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 7,
+          "estado": [
+            15,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "en_tabla": true,
+          "q": [
+            0.5368460963074021,
+            0.629688843271536,
+            0.9818720238762474,
+            0.6781222765535159
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 8,
+          "estado": [
+            15,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "en_tabla": true,
+          "q": [
+            0.7155075034341267,
+            0.7849830578249816,
+            1.0944291580874053,
+            0.4247401241702457
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 9,
+          "estado": [
+            15,
+            3,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "en_tabla": true,
+          "q": [
+            0.7495320575665317,
+            0.4815110408603929,
+            1.2199354420586355,
+            0.8989152244359717
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 10,
+          "estado": [
+            15,
+            4,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "en_tabla": true,
+          "q": [
+            0.882283599859419,
+            0.9254592386015076,
+            1.3597903854842184,
+            0.5945813540765662
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 11,
+          "estado": [
+            15,
+            5,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            0.4015957709533767,
+            0.20350728358553036,
+            0.13348598126531147,
+            0.2080992674681411
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 12,
+          "estado": [
+            15,
+            4,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            0.44958753944797003,
+            0.14447144575918028,
+            0.14930223670791498,
+            -0.17887717756767677
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 13,
+          "estado": [
+            15,
+            3,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            0.07197249100354086,
+            0.5026115530148436,
+            0.13817687211271332,
+            0.2534444004171612
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 14,
+          "estado": [
+            14,
+            3,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            0.4021686427105792,
+            0.5608743046805622,
+            0.3113348831404211,
+            0.30257251778529026
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 15,
+          "estado": [
+            13,
+            3,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            0.6269783627800775,
+            0.37064115798132674,
+            0.10514205583810297,
+            0.3847314621760228
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 16,
+          "estado": [
+            13,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            0.44829041498065575,
+            0.7007344103820115,
+            0.349996130156145,
+            0.46326090188273206
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 17,
+          "estado": [
+            12,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            0.5469795025590751,
+            0.7835885126864943,
+            0.6141204823956145,
+            0.4325902832770395
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 18,
+          "estado": [
+            11,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            0.8773422926851429,
+            0.6608544957747465,
+            0.6644794947242343,
+            0.48120046123482374
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 19,
+          "estado": [
+            11,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.12728821212695157,
+            -0.45011840846233603,
+            -0.47607755296361953,
+            -0.43443256802243985
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 20,
+          "estado": [
+            11,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.5852270084152275,
+            -0.12937023286542015,
+            -0.46910619675499754,
+            -0.6681588371907399
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 21,
+          "estado": [
+            10,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.41823452674924533,
+            -0.13068954386143283,
+            -0.48649301820069724,
+            -0.3973118413280229
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 22,
+          "estado": [
+            9,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.4844761299309162,
+            -0.13043709618116878,
+            -0.47637509018842134,
+            -0.4969849353745765
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 23,
+          "estado": [
+            8,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.4936011998038268,
+            -0.13040356823361077,
+            -0.47495945190846656,
+            -0.5330480494705111
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 24,
+          "estado": [
+            7,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.7427029547116455,
+            -0.7286709312146513,
+            -0.13185776137476427,
+            -0.6618422119348172
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 25,
+          "estado": [
+            7,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.6323354708514665,
+            -0.5724310470722377,
+            -0.14123712582574285,
+            -0.5317899353560263
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 26,
+          "estado": [
+            7,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.6475827353131036,
+            -0.7217999781239542,
+            -0.6430501424497731,
+            -0.16161892220027296
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 27,
+          "estado": [
+            8,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.6685679958930244,
+            -0.6822855804143573,
+            -0.6580108193666713,
+            -0.19740229276712273
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 28,
+          "estado": [
+            9,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.7689167612569977,
+            -0.9015113484064298,
+            -0.24914507691412816,
+            -0.7493323444683772
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 29,
+          "estado": [
+            9,
+            3,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.49185053787310834,
+            -0.6449242266480887,
+            -0.31573180437443227,
+            -0.567004046919632
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 30,
+          "estado": [
+            9,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.6517410059017545,
+            -0.3850640925337922,
+            -0.7419066553613324,
+            -0.6778632714325044
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 31,
+          "estado": [
+            8,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.5966547366503119,
+            -0.4443229113885466,
+            -0.5753707162104756,
+            -0.5878228504056612
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 32,
+          "estado": [
+            7,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.8409091533481964,
+            -0.4782214652118306,
+            -0.7978842525922404,
+            -0.7471306187158347
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 33,
+          "estado": [
+            6,
+            4,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -0.693398024953779,
+            -0.6643921260595091,
+            -0.5060309242605846,
+            -0.799768508963142
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 34,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 35,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 36,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 37,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 38,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 39,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 40,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 41,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 42,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 43,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 44,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 45,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 46,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 47,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 48,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 49,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        },
+        {
+          "paso": 50,
+          "estado": [
+            6,
+            5,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "en_tabla": true,
+          "q": [
+            -3.9928417761200805,
+            -4.134832957996516,
+            -3.95763972753751,
+            -4.285496793591259
+          ],
+          "todos_iguales": false,
+          "empate_maximo": false
+        }
+      ]
+    },
+    "a4": [
+      {
+        "semilla": 10,
+        "pasos": 50,
+        "puntos": 9.0,
+        "recompensa": 19.0,
+        "final": "meta_con_umbral",
+        "coincide_con_test": true
+      },
+      {
+        "semilla": 11,
+        "pasos": 40,
+        "puntos": 6.0,
+        "recompensa": 16.0,
+        "final": "meta_con_umbral",
+        "coincide_con_test": true
+      },
+      {
+        "semilla": 12,
+        "pasos": 40,
+        "puntos": 6.0,
+        "recompensa": 16.0,
+        "final": "meta_con_umbral",
+        "coincide_con_test": true
+      },
+      {
+        "semilla": 13,
+        "pasos": 40,
+        "puntos": 6.0,
+        "recompensa": 16.0,
+        "final": "meta_con_umbral",
+        "coincide_con_test": true
+      },
+      {
+        "semilla": 14,
+        "pasos": 40,
+        "puntos": 6.0,
+        "recompensa": 16.0,
+        "final": "meta_con_umbral",
+        "coincide_con_test": true
+      },
+      {
+        "semilla": 15,
+        "pasos": 40,
+        "puntos": 6.0,
+        "recompensa": 16.0,
+        "final": "meta_con_umbral",
+        "coincide_con_test": true
+      },
+      {
+        "semilla": 16,
+        "pasos": 50,
+        "puntos": 8.0,
+        "recompensa": -2.0,
+        "final": "tiempo_agotado",
+        "coincide_con_test": true
+      },
+      {
+        "semilla": 17,
+        "pasos": 40,
+        "puntos": 6.0,
+        "recompensa": 16.0,
+        "final": "meta_con_umbral",
+        "coincide_con_test": true
+      },
+      {
+        "semilla": 18,
+        "pasos": 40,
+        "puntos": 6.0,
+        "recompensa": 16.0,
+        "final": "meta_con_umbral",
+        "coincide_con_test": true
+      },
+      {
+        "semilla": 19,
+        "pasos": 50,
+        "puntos": 9.0,
+        "recompensa": 19.0,
+        "final": "meta_con_umbral",
+        "coincide_con_test": true
+      }
+    ]
+  },
+  "caso_b": {
+    "json": "results\\lava\\train_expected_sarsa_nivel2_semilla12_20261216_144841.json",
+    "b1_tramos": [
+      {
+        "inicio": 1,
+        "fin": 500,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 1.0,
+        "tiempo_agotado": 0.0
+      },
+      {
+        "inicio": 501,
+        "fin": 1000,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.99,
+        "tiempo_agotado": 0.01
+      },
+      {
+        "inicio": 1001,
+        "fin": 1500,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.956,
+        "tiempo_agotado": 0.044
+      },
+      {
+        "inicio": 1501,
+        "fin": 2000,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.964,
+        "tiempo_agotado": 0.036
+      },
+      {
+        "inicio": 2001,
+        "fin": 2500,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.906,
+        "tiempo_agotado": 0.094
+      },
+      {
+        "inicio": 2501,
+        "fin": 3000,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.76,
+        "tiempo_agotado": 0.24
+      },
+      {
+        "inicio": 3001,
+        "fin": 3500,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.728,
+        "tiempo_agotado": 0.272
+      },
+      {
+        "inicio": 3501,
+        "fin": 4000,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.618,
+        "tiempo_agotado": 0.382
+      },
+      {
+        "inicio": 4001,
+        "fin": 4500,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.514,
+        "tiempo_agotado": 0.486
+      },
+      {
+        "inicio": 4501,
+        "fin": 5000,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.378,
+        "tiempo_agotado": 0.622
+      },
+      {
+        "inicio": 5001,
+        "fin": 5500,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.384,
+        "tiempo_agotado": 0.616
+      },
+      {
+        "inicio": 5501,
+        "fin": 6000,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.322,
+        "tiempo_agotado": 0.678
+      },
+      {
+        "inicio": 6001,
+        "fin": 6500,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.296,
+        "tiempo_agotado": 0.704
+      },
+      {
+        "inicio": 6501,
+        "fin": 7000,
+        "meta_con_umbral": 0.008,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.416,
+        "tiempo_agotado": 0.576
+      },
+      {
+        "inicio": 7001,
+        "fin": 7500,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.456,
+        "tiempo_agotado": 0.544
+      },
+      {
+        "inicio": 7501,
+        "fin": 8000,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.002,
+        "lava": 0.382,
+        "tiempo_agotado": 0.616
+      },
+      {
+        "inicio": 8001,
+        "fin": 8500,
+        "meta_con_umbral": 0.006,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.306,
+        "tiempo_agotado": 0.688
+      },
+      {
+        "inicio": 8501,
+        "fin": 9000,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.216,
+        "tiempo_agotado": 0.784
+      },
+      {
+        "inicio": 9001,
+        "fin": 9500,
+        "meta_con_umbral": 0.006,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.504,
+        "tiempo_agotado": 0.49
+      },
+      {
+        "inicio": 9501,
+        "fin": 10000,
+        "meta_con_umbral": 0.034,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.41,
+        "tiempo_agotado": 0.556
+      },
+      {
+        "inicio": 10001,
+        "fin": 10500,
+        "meta_con_umbral": 0.012,
+        "meta_sin_umbral": 0.002,
+        "lava": 0.372,
+        "tiempo_agotado": 0.614
+      },
+      {
+        "inicio": 10501,
+        "fin": 11000,
+        "meta_con_umbral": 0.0,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.314,
+        "tiempo_agotado": 0.686
+      },
+      {
+        "inicio": 11001,
+        "fin": 11500,
+        "meta_con_umbral": 0.094,
+        "meta_sin_umbral": 0.004,
+        "lava": 0.47,
+        "tiempo_agotado": 0.432
+      },
+      {
+        "inicio": 11501,
+        "fin": 12000,
+        "meta_con_umbral": 0.574,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.27,
+        "tiempo_agotado": 0.156
+      },
+      {
+        "inicio": 12001,
+        "fin": 12500,
+        "meta_con_umbral": 0.826,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.172,
+        "tiempo_agotado": 0.002
+      },
+      {
+        "inicio": 12501,
+        "fin": 13000,
+        "meta_con_umbral": 0.84,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.154,
+        "tiempo_agotado": 0.006
+      },
+      {
+        "inicio": 13001,
+        "fin": 13500,
+        "meta_con_umbral": 0.84,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.156,
+        "tiempo_agotado": 0.004
+      },
+      {
+        "inicio": 13501,
+        "fin": 14000,
+        "meta_con_umbral": 0.83,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.168,
+        "tiempo_agotado": 0.002
+      },
+      {
+        "inicio": 14001,
+        "fin": 14500,
+        "meta_con_umbral": 0.852,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.142,
+        "tiempo_agotado": 0.006
+      },
+      {
+        "inicio": 14501,
+        "fin": 15000,
+        "meta_con_umbral": 0.858,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.136,
+        "tiempo_agotado": 0.006
+      },
+      {
+        "inicio": 15001,
+        "fin": 15500,
+        "meta_con_umbral": 0.846,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.15,
+        "tiempo_agotado": 0.004
+      },
+      {
+        "inicio": 15501,
+        "fin": 16000,
+        "meta_con_umbral": 0.844,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.152,
+        "tiempo_agotado": 0.004
+      },
+      {
+        "inicio": 16001,
+        "fin": 16500,
+        "meta_con_umbral": 0.84,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.156,
+        "tiempo_agotado": 0.004
+      },
+      {
+        "inicio": 16501,
+        "fin": 17000,
+        "meta_con_umbral": 0.834,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.162,
+        "tiempo_agotado": 0.004
+      },
+      {
+        "inicio": 17001,
+        "fin": 17500,
+        "meta_con_umbral": 0.81,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.186,
+        "tiempo_agotado": 0.004
+      },
+      {
+        "inicio": 17501,
+        "fin": 18000,
+        "meta_con_umbral": 0.828,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.168,
+        "tiempo_agotado": 0.004
+      },
+      {
+        "inicio": 18001,
+        "fin": 18500,
+        "meta_con_umbral": 0.85,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.146,
+        "tiempo_agotado": 0.004
+      },
+      {
+        "inicio": 18501,
+        "fin": 19000,
+        "meta_con_umbral": 0.842,
+        "meta_sin_umbral": 0.002,
+        "lava": 0.142,
+        "tiempo_agotado": 0.014
+      },
+      {
+        "inicio": 19001,
+        "fin": 19500,
+        "meta_con_umbral": 0.85,
+        "meta_sin_umbral": 0.002,
+        "lava": 0.138,
+        "tiempo_agotado": 0.01
+      },
+      {
+        "inicio": 19501,
+        "fin": 20000,
+        "meta_con_umbral": 0.848,
+        "meta_sin_umbral": 0.0,
+        "lava": 0.148,
+        "tiempo_agotado": 0.004
+      }
+    ],
+    "b1_diferencias_regla_pasos": 1,
+    "b2_episodio_umbral": 11748,
+    "b2_antes": {
+      "inicio": 10748,
+      "fin": 11747,
+      "pasos_medios": 44.017,
+      "recompensa_media": -0.563,
+      "meta_con_umbral": 0.127,
+      "meta_sin_umbral": 0.002,
+      "lava": 0.39,
+      "tiempo_agotado": 0.481
+    },
+    "b2_despues": {
+      "inicio": 11748,
+      "fin": 12747,
+      "pasos_medios": 42.196,
+      "recompensa_media": 13.608,
+      "meta_con_umbral": 0.812,
+      "meta_sin_umbral": 0.0,
+      "lava": 0.185,
+      "tiempo_agotado": 0.003
+    },
+    "b3_semilla_12": {
+      "semilla": 12,
+      "json": "results\\lava\\train_expected_sarsa_nivel2_semilla12_20261216_144841.json",
+      "modelo": "models\\lava\\qtable_expected_sarsa_nivel2_semilla12.pkl",
+      "pasos": 46,
+      "puntos": 8.0,
+      "recompensa": 18.0,
+      "final": "meta_con_umbral",
+      "media_rewards_test": 18.0,
+      "coincide_con_test": true,
+      "posiciones": [
+        [
+          17,
+          3
+        ],
+        [
+          17,
+          2
+        ],
+        [
+          16,
+          2
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "acciones": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mapa_texto": [
+        " 0 LLM<<L",
+        " 1 >vL.^L",
+        " 2 LvLV^L",
+        " 3 L>>>^L",
+        " 4 LLL^LL",
+        " 5 C.>^LL",
+        " 6 LL^L.O",
+        " 7 >>^L.L",
+        " 8 ^L.L.L",
+        " 9 ^L...L",
+        "10 ^LLL.L",
+        "11 ^<<LV.",
+        "12 .L^L..",
+        "13 .L^<.L",
+        "14 LLL^LL",
+        "15 >>>^<<",
+        "16 LL^L.L",
+        "17 ..^<.."
+      ]
+    },
+    "b3_semilla_10": {
+      "semilla": 10,
+      "json": "results\\lava\\train_expected_sarsa_nivel2_semilla10_20261216_144817.json",
+      "modelo": "models\\lava\\qtable_expected_sarsa_nivel2_semilla10.pkl",
+      "pasos": 36,
+      "puntos": 5.0,
+      "recompensa": 15.0,
+      "final": "meta_con_umbral",
+      "media_rewards_test": 15.0,
+      "coincide_con_test": true,
+      "posiciones": [
+        [
+          17,
+          3
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          15,
+          3
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "acciones": [
+        2,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mapa_texto": [
+        " 0 LLM<<L",
+        " 1 O.L.^L",
+        " 2 L.LV^L",
+        " 3 L..>^L",
+        " 4 LLL^LL",
+        " 5 C.>^LL",
+        " 6 LL^L.O",
+        " 7 >>^L.L",
+        " 8 ^L.L.L",
+        " 9 ^L...L",
+        "10 ^LLL.L",
+        "11 ^<<LV.",
+        "12 .L^L..",
+        "13 .L^<.L",
+        "14 LLL^LL",
+        "15 >>>^<<",
+        "16 LL.L^L",
+        "17 ...>^."
+      ]
+    },
+    "b3_solo_12": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        17,
+        2
+      ]
+    ],
+    "b3_solo_10": [
+      [
+        16,
+        4
+      ],
+      [
+        17,
+        4
+      ]
+    ]
+  },
+  "tiempo_s": 0.21604299545288086
+}
