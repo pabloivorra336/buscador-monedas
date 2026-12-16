@@ -9,7 +9,7 @@ import numpy as np
 
 from entorno.buscador_env import make_env
 from buscador_train import model_filename, AGENTES
-from analisis_final import METODOS, NOMBRES, DDOF
+from analisis_final import METODOS, NOMBRES, DDOF, VENTANA, UMBRAL_EXITO, episodio_hasta_umbral
 
 # Análisis del experimento con lava mortal (nivel 2, semillas 10 a 19, results/lava/).
 # 1) Muertes en lava y victorias del entrenamiento por tramos (lava_train, victorias_train).
@@ -295,11 +295,15 @@ def imprimir_tablas(filas, comps):
 if __name__ == "__main__":
     ejecuciones = []
     configs = {}
+    episodio_umbral = {}
     for metodo in METODOS:
         resultados = cargar_resultados_lava(metodo)
         configs[metodo] = resultados[0][1]
+        episodio_umbral[metodo] = {}
         for nombre_json, d in resultados:
             ejecuciones.append(analizar_ejecucion(metodo, nombre_json, d))
+            # primer episodio en que la ventana de VENTANA episodios llega a UMBRAL_EXITO de victorias (None si nunca)
+            episodio_umbral[metodo][str(d["config"]["semilla"])] = episodio_hasta_umbral(d["victorias_train"])
     print("Comprobación OK: 10 JSON por método en results/lava/, semillas 10-19, lava_mortal = True, "
           "penalizacion_paso = 0, 20000 episodios y mismos α y γ en cada método.")
 
@@ -330,6 +334,11 @@ if __name__ == "__main__":
             e["metodo"], e["semilla"], e["pasos"], formato(e["puntos"]), "%.2f" % e["recompensa"], e["final"],
             e["muertes_1_5000"], e["muertes_15001_20000"], e["victorias_15001_20000"]))
 
+    print("\nEpisodio hasta el umbral (victorias >= %g en una ventana de %d episodios; None si nunca)"
+          % (UMBRAL_EXITO, VENTANA))
+    for metodo in METODOS:
+        print("%-15s %s" % (metodo, episodio_umbral[metodo]))
+
     salida = {
         "criterios": {
             "archivos": "results/lava/train_<metodo>_nivel2_semilla1[0-9]_*.json (10 por método)",
@@ -346,6 +355,13 @@ if __name__ == "__main__":
         "resumen": filas,
         "comparaciones": comps,
         "ejecuciones": ejecuciones,
+        "episodio_umbral": {
+            "criterio": "primer episodio e (desde 1, e >= %d) con victorias en los últimos %d episodios "
+                        ">= %g (episodio_hasta_umbral de analisis_final.py); null si nunca" % (VENTANA, VENTANA, UMBRAL_EXITO),
+            "ventana": VENTANA,
+            "umbral": UMBRAL_EXITO,
+            "por_metodo": episodio_umbral,
+        },
     }
     nombre = os.path.join("results", "analisis_lava.json")
     with open(nombre, "w", encoding="utf-8") as f:
