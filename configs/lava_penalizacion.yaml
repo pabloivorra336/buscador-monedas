@@ -1,6 +1,8 @@
-# DEMO (entrenar_demo.py), no es un experimento: nivel 2, lava mortal y penalización por paso -0.25.
-# Mismos alfa y gamma que lava.yaml; 3 agentes x 1 semilla. Sirve para verlo en ventana y jugar.
-semillas: [10]
+# Caso 4 (entrenar_demo.py): nivel 2, lava mortal y penalización por paso -0.25.
+# Ampliación de la demo a 10 semillas (10-19), 3 agentes x 10 semillas, para comparar los 4 casos.
+# Mismos alfa y gamma que lava.yaml. NO pasa por mismos_params de buscador_lava.py.
+# La semilla 10 sigue sirviendo para verlo en ventana y jugar.
+semillas: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
 semilla: 10              # la usa buscador_test_human.py
 subcarpeta: lava_penalizacion   # results/lava_penalizacion/ y models/lava_penalizacion/
 

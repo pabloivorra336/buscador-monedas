@@ -1,7 +1,8 @@
 """
-DEMO, no es un experimento. Entrena los agentes del YAML (por defecto configs/lava_penalizacion.yaml)
-para verlos en ventana con buscador_test.py y jugar con buscador_test_human.py.
-No pasa por mismos_params de buscador_lava.py: no se compara con final.yaml ni entra en la memoria.
+Caso 4 (lava mortal + penalización por paso -0.25). Entrena los agentes del YAML
+(por defecto configs/lava_penalizacion.yaml) con todas sus semillas (10-19): ampliación de la demo a 10 semillas.
+La semilla 10 sirve también para verla en ventana con buscador_test.py y jugar con buscador_test_human.py.
+No pasa por mismos_params de buscador_lava.py: no comprueba los parámetros frente a final.yaml.
 """
 from buscador_train import read_config, train_test
 from buscador_lava import config_lava
