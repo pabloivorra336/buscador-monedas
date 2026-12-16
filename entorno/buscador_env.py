@@ -7,7 +7,8 @@ from entorno.mapa import MAPA, VALORES_MONEDAS, mapa_a_maze
 
 class BuscadorWrapper(gym.Wrapper):
     """
-    Wrapper sobre Four Room que solo cambia las recompensas.
+    Wrapper sobre Four Room que cambia las recompensas. Además dibuja la partida
+    (render/close) y añade info['puntos'] e info['victoria'].
     Nivel 1: monedas fijas. Recompensa escalar:
         - oro +3, cobre +1, envenenada -5 (cada moneda una sola vez)
         - llegar a la meta: recompensa_meta (+10) y acaba la partida

@@ -110,7 +110,7 @@ def plot_results(rewards_train, rewards_inline_test, epsilons, filter=False, win
 def train_test(config):
     """
     Entrena un agente con la configuración dada, hace el test voraz y los agentes de
-    referencia, y guarda el modelo y el JSON. También lo usa buscador_final.py.
+    referencia, y guarda el modelo y el JSON. También lo usan buscador_final.py y buscador_penalizacion.py.
     """
     # semillas fijas (la ε-greedy de clase usa random.uniform)
     seed = config['semilla']

@@ -1,8 +1,9 @@
 """
     SARSA tabular para «El buscador de monedas».
-    Copia de agentes/qlearning.py. Solo cambian train (la acción siguiente se
+    Copia de agentes/qlearning.py. Cambian train (la acción siguiente se
     elige con la ε-greedy ANTES de actualizar) y update_q_table (objetivo
-    r + γ·Q(s', a') en lugar de r + γ·max Q(s', ·)).
+    r + γ·Q(s', a') en lugar de r + γ·max Q(s', ·)), y se añade el método
+    choose_action (elige la acción con la ε-greedy).
     Sigue el pseudocódigo de SARSA del repaso del Tema 6.
 """
 import numpy as np

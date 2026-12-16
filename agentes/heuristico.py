@@ -15,7 +15,7 @@ MOVIMIENTOS = [(0, -1), (-1, 0), (0, 1), (1, 0)]
 class Heuristico():
     """
     Agente heurístico: va a la meta por el camino más corto e ignora las monedas.
-    La lava es pared (lava_mortal=False). Las envenenadas se pisan si están en el camino.
+    La lava se trata como pared. Las envenenadas se pisan si están en el camino.
     """
     def __init__(self, environment, params={}):
         self.env = environment

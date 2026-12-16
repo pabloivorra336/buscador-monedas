@@ -1,3 +1,9 @@
+"""
+    Dibuja sobre el mapa la ruta voraz (ε = 0) que sigue un agente entrenado en
+    una partida (niveles 1 y 2). No es un mapa de política: solo muestra las
+    casillas por las que pasa y la acción de cada paso, no la mejor acción de
+    todas las casillas. Guarda la figura en figuras/ruta_<agente>_nivel<n>.png.
+"""
 from entorno.buscador_env import make_env
 from entorno.mapa import MAPA, LETRA_FOUR_ROOM
 from entorno.render import SUELO, LAVA, INICIO, META, REJILLA, NEGRO, COLOR_MONEDA
@@ -28,7 +34,8 @@ def color(rgb):
 def jugar_partida_voraz(agente, environment, seed):
     """
     Juega una partida voraz (ε = 0) y guarda la ruta.
-    Devuelve las posiciones (fila, columna), las acciones, la recompensa total y los puntos.
+    Devuelve las posiciones (fila, columna), las acciones, la recompensa total, los puntos
+    y terminated: True si llegó a la meta; False si se acabó el tiempo sin llegar.
     """
     state, info = environment.reset(seed=seed)
     state_d = agente.clave_estado(state)
