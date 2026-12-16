@@ -1,0 +1,23 @@
+# Prueba de generalización (Paso 31): modelos del experimento final en mapas con las monedas cambiadas.
+# Misma lava, inicio y meta que el mapa original; siempre 8 monedas. No se reentrena nada.
+# Diseño fijado ANTES de ver los resultados.
+semillas: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]   # modelos de configs/final.yaml
+
+entorno:                  # mismas reglas que configs/final.yaml (y que optimo_exacto.py)
+  nivel: 2
+  limite_pasos: 50
+  umbral_puntos: 5
+  penalizacion_paso: 0
+
+mapas:
+  semilla_mapas: 0        # primera semilla; cada intento (válido o descartado) usa la siguiente
+  familia_a: 2            # A: intercambiar tipos entre las 8 casillas con moneda
+  familia_b:              # B: mover k monedas a casillas libres (ni I, ni M, ni L, ni otra moneda)
+    k: [1, 2, 4, 8]
+    mapas_por_k: 2
+
+mapas_envenenada_inevitable: [B_k4_1, B_k8_1]   # el resumen por grupos se da con y sin ellos
+
+total_episodes_test: 100
+# mapas: results/mapas_variantes.json
+# resultados: results/generalizacion.json y results/tabla_generalizacion.md
