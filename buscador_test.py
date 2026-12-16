@@ -36,7 +36,9 @@ def test_agente(config_file, agente=None, semilla=None, render_mode=None, partid
     results = agente.test(total_episodes=episodes_test)
     print('Recompensa media:', np.mean(results), '+-', np.std(results))
     environment.close()
-    plot_results(results)
+    # en la demo (render_mode='human') la partida ya se ve en la ventana: no se abre la gráfica
+    if render_mode != 'human':
+        plot_results(results)
 
 
 if __name__ == "__main__":
