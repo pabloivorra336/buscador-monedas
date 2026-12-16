@@ -13,8 +13,7 @@ NOMBRES = {"qlearning": "Q-learning", "sarsa": "SARSA", "expected_sarsa": "Expec
 # Colores y estilos de línea distintos para que se distingan también en blanco y negro
 COLORES = {"qlearning": "#0072B2", "sarsa": "#D55E00", "expected_sarsa": "#009E73"}
 ESTILOS = {"qlearning": "-", "sarsa": "--", "expected_sarsa": ":"}
-HUMANO = 15    # mejor partida humana
-MAXIMO = 19    # máximo conocido
+MAXIMO = 19    # máximo exacto
 
 
 def media_movil(datos, ventana):
@@ -60,10 +59,8 @@ def figura_curvas(resultados):
         plt.fill_between(x, media - desv, media + desv, color=COLORES[metodo], alpha=0.12)
     plt.axhline(aleatorio, color="gray", linestyle="-.", label="Aleatorio (%.1f)" % aleatorio)
     plt.axhline(heuristico, color="black", linestyle="-.", label="Heurístico (%.1f)" % heuristico)
-    plt.axhline(HUMANO, color="purple", linestyle=(0, (1, 1)),
-                label="Referencia: mejor partida humana (%d)" % HUMANO)
     plt.axhline(MAXIMO, color="red", linestyle=(0, (5, 1)),
-                label="Referencia: máximo conocido (%d)" % MAXIMO)
+                label="Referencia: máximo exacto (%d)" % MAXIMO)
     plt.title("Curvas de aprendizaje, nivel 2 (media ± desviación, 10 semillas (10-19))")
     plt.xlabel("Episodios de entrenamiento")
     plt.ylabel("Recompensa de entrenamiento (media móvil de %d episodios)" % VENTANA)
