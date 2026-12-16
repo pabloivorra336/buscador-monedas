@@ -51,7 +51,9 @@ def test_human(config_file):
                     print(f"Paso {n_steps}/{limite_pasos}: recompensa {reward:+.1f}"
                           f" | puntos {info['puntos']:.0f}")
                     if terminated or truncated:
-                        if terminated and environment.nivel >= 2:
+                        if info['lava']:
+                            print("Fin: pisa lava.")
+                        elif terminated and environment.nivel >= 2:
                             if info['puntos'] >= environment.umbral_puntos:
                                 print("Fin: llega a la meta con el umbral. ¡Victoria!")
                             else:

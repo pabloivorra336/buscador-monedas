@@ -17,6 +17,9 @@ class BuscadorWrapper(gym.Wrapper):
         - acabar los pasos sin llegar a la meta: recompensa_tiempo (-10), truncada
     Todos los niveles: penalizacion_paso en cada paso (0 por defecto;
         en el estudio extra se usan 0, -0.05, -0.1, -0.25 y -0.5).
+    Interruptor lava_mortal (False por defecto: la lava es pared de Four Room).
+        Con True, intentar moverse a una lava acaba la partida con recompensa_lava (-10),
+        sin victoria y sin cambiar los puntos. Añade info['lava'].
     """
     def __init__(self, environment, params={}, render_mode=None):
         super().__init__(environment)
@@ -26,6 +29,8 @@ class BuscadorWrapper(gym.Wrapper):
         self.recompensa_tiempo = params.get('recompensa_tiempo', -10.0)
         self.umbral_puntos = params.get('umbral_puntos', 5)
         self.penalizacion_paso = params.get('penalizacion_paso', 0.0)
+        self.lava_mortal = params.get('lava_mortal', False)
+        self.recompensa_lava = params.get('recompensa_lava', -10.0)
         # puntos = suma de las monedas cogidas (el +10 de la meta no cuenta)
         self.puntos = 0.0
         # dibujo propio (entorno/render.py); Four Room se crea sin render
@@ -47,17 +52,42 @@ class BuscadorWrapper(gym.Wrapper):
         obs, info = self.env.reset(**kwargs)
         info['puntos'] = self.puntos
         info['victoria'] = False
+        info['lava'] = False
         if self.modo_render == 'human':
             self.render()
         return obs, info
 
+    def es_lava(self, action):
+        """
+        Mira si la acción llevaría al agente a una casilla de lava (X en el maze).
+        Se mira antes del paso porque Four Room no mueve al agente contra una X.
+        """
+        four_room = self.env.unwrapped
+        (fila, col), cogidas = four_room.state
+        # 0 izquierda, 1 arriba, 2 derecha, 3 abajo (como en Four Room)
+        movimientos = {0: (0, -1), 1: (-1, 0), 2: (0, 1), 3: (1, 0)}
+        fila += movimientos[action][0]
+        col += movimientos[action][1]
+        filas, columnas = four_room.maze.shape
+        # salir del mapa no es lava: Four Room deja al agente donde está
+        if fila < 0 or fila >= filas or col < 0 or col >= columnas:
+            return False
+        return four_room.maze[fila, col] == 'X'
+
     def step(self, action):
+        # con lava_mortal = False no se llama a es_lava y lava es siempre False
+        lava = self.lava_mortal and self.es_lava(action)
         obs, reward_vec, terminated, truncated, info = self.env.step(action)
         # victoria: llegar a la meta (terminated) con puntos >= umbral (nivel 1: sin umbral).
         # Si solo se agota el tiempo (truncated sin meta) no es victoria;
         # si llega a la meta justo en el último paso, sí cuenta.
         victoria = False
-        if terminated:
+        if lava:
+            # pisa lava: acaba la partida y los puntos no cambian.
+            # Si coincide con el último paso (truncated), gana la lava: no se suma recompensa_tiempo.
+            reward = self.recompensa_lava
+            terminated = True
+        elif terminated:
             # Four Room da [1, 1, 1] en la meta: se sustituye por la recompensa de meta
             if self.nivel >= 2 and self.puntos < self.umbral_puntos:
                 reward = self.recompensa_meta_sin_umbral
@@ -74,6 +104,7 @@ class BuscadorWrapper(gym.Wrapper):
         reward += self.penalizacion_paso
         info['puntos'] = self.puntos
         info['victoria'] = victoria
+        info['lava'] = lava
         if self.modo_render == 'human':
             self.render()
         return obs, reward, terminated, truncated, info
@@ -206,6 +237,80 @@ def test_nivel2():
     print('Penalización por paso OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
 
 
+def jugar_ruta_lava(ruta, params):
+    """
+    Como jugar_ruta, pero devuelve también info['lava'] del último paso.
+    """
+    environment = make_env(params=params)
+    state, info = environment.reset(seed=0)
+    total_reward = 0
+    for i, (action, reward_esperada) in enumerate(ruta):
+        state, reward, terminated, truncated, info = environment.step(action)
+        total_reward += reward
+        assert reward == reward_esperada, f'Paso {i}: recompensa {reward}, esperada {reward_esperada}'
+        # solo el último paso puede acabar la partida
+        if i < len(ruta) - 1:
+            assert not (terminated or truncated), f'Paso {i}: la partida acaba antes de tiempo'
+            assert not info['lava'], f'Paso {i}: lava antes de tiempo'
+    environment.close()
+    return total_reward, terminated, truncated, info['puntos'], info['victoria'], info['lava']
+
+
+def test_lava():
+    """
+    Comprobación de cordura de lava_mortal = True (nivel 2, umbral 5, límite 50 pasos).
+    Acciones: 0 izquierda, 1 arriba, 2 derecha, 3 abajo.
+    """
+    params = {'nivel': 2, 'umbral_puntos': 5, 'limite_pasos': 50, 'lava_mortal': True}
+
+    # 1) Desde la salida (17,3) sube a la lava (16,3): -10 y acaba.
+    ruta = [(1, -10)]
+    total, terminated, truncated, puntos, victoria, lava = jugar_ruta_lava(ruta, params)
+    assert terminated and not truncated and lava and not victoria and total == -10 and puntos == 0
+    print('Lava desde la salida OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
+
+    # 2) Coge el oro (15,0) y sube a la lava (14,0): -10 y los puntos siguen en 3.
+    ruta = [(0, 0), (1, 0), (1, 0), (0, 0), (0, 3)]     # (17,3) -> (15,0) oro +3
+    ruta += [(1, -10)]                                  # (14,0) lava
+    total, terminated, truncated, puntos, victoria, lava = jugar_ruta_lava(ruta, params)
+    assert terminated and lava and not victoria and total == -7 and puntos == 3
+    print('Lava tras una moneda OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
+
+    # 3) Chocar con el borde no es lava: 50 pasos hacia abajo desde la fila 17 -> tiempo agotado.
+    ruta = [(3, 0)] * 49 + [(3, -10)]                   # paso 50: castigo por tiempo -10
+    total, terminated, truncated, puntos, victoria, lava = jugar_ruta_lava(ruta, params)
+    assert truncated and not terminated and not lava and total == -10
+    print('Borde no es lava OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
+
+    # 4) Ruta 1 de test_nivel2 (no pisa lava): mismas recompensas que sin lava_mortal.
+    tramo = [(0, 0), (1, 0), (1, 0), (0, 0)]           # (17,3) -> (15,1)
+    tramo += [(0, 3)]                                  # (15,0) oro +3
+    tramo += [(2, 0)] * 3 + [(1, 0)] * 2 + [(0, 0)]    # -> (13,2)
+    tramo += [(1, 0)] * 2                              # -> (11,2)
+    tramo += [(0, 1)]                                  # (11,1) cobre +1
+    tramo += [(0, 0)] + [(1, 0)] * 4                   # -> (7,0)
+    tramo += [(2, 0)] * 2 + [(1, 0)] * 2 + [(0, 0)]    # -> (5,1)
+    tramo += [(0, 1)]                                  # (5,0) cobre +1
+    tramo += [(2, 0)] * 3 + [(1, 0)] * 2               # -> (3,3)
+    ruta = tramo + [(2, 0)] + [(1, 0)] * 3 + [(0, 0)] + [(0, 10)]   # -> (0,2) meta con umbral +10
+    total, terminated, truncated, puntos, victoria, lava = jugar_ruta_lava(ruta, params)
+    assert terminated and not lava and victoria and total == 15 and puntos == 5
+    print('Ruta sin lava OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
+
+    # 5) Lava justo en el paso 50: gana la lava (-10), sin sumar el -10 del tiempo.
+    ruta = [(3, 0)] * 49 + [(1, -10)]                   # 49 choques con el borde + sube a la lava
+    total, terminated, truncated, puntos, victoria, lava = jugar_ruta_lava(ruta, params)
+    assert terminated and truncated and lava and not victoria and total == -10
+    print('Lava en el paso 50 OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
+
+    # 6) Con penalización por paso -0.5: lava + penalización = -10.5.
+    ruta = [(1, -10.5)]
+    params_pen = dict(params, penalizacion_paso=-0.5)
+    total, terminated, truncated, puntos, victoria, lava = jugar_ruta_lava(ruta, params_pen)
+    assert terminated and lava and total == -10.5
+    print('Lava con penalización OK | Pasos:', len(ruta), '| Recompensa:', total, '| Puntos:', puntos)
+
+
 def test_aleatorio(total_episodes=1000, seed=0, params={'nivel': 1}):
     """
     Agente aleatorio: juega partidas con acciones al azar.
@@ -230,7 +335,8 @@ def test_aleatorio(total_episodes=1000, seed=0, params={'nivel': 1}):
             n_steps += 1
         rewards.append(total_reward)
         steps.append(n_steps)
-        if terminated:
+        # llega a la meta: terminated sin lava (con lava_mortal, terminated también puede ser lava)
+        if terminated and not info['lava']:
             victorias += 1
     print('Agente aleatorio,', total_episodes, 'partidas,', params)
     print('Recompensa media:', np.mean(rewards), '+-', np.std(rewards))
@@ -242,5 +348,6 @@ def test_aleatorio(total_episodes=1000, seed=0, params={'nivel': 1}):
 if __name__ == "__main__":
     test_ruta_a_mano()
     test_nivel2()
+    test_lava()
     test_aleatorio()
     test_aleatorio(params={'nivel': 2})
