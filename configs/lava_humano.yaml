@@ -1,0 +1,47 @@
+# SOLO para jugar a mano con lava mortal (buscador_test_human.py). NO es un experimento.
+# No usar con buscador_lava.py: el experimento de lava usa configs/lava.yaml.
+# Es una copia de configs/lava.yaml en la que la lista semillas se ha cambiado por
+# semilla: 10, porque buscador_test_human.py pide un solo número (env.reset(seed=...)).
+# Uso:
+#   conda run -n buscador --no-capture-output python buscador_test_human.py configs\lava_humano.yaml
+semilla: 10
+subcarpeta: lava          # resultados en results/lava/ y modelos en models/lava/
+
+entorno:
+  nivel: 2
+  limite_pasos: 50        # no llegar a la meta en 50 pasos: -10 y partida truncada
+  umbral_puntos: 5        # meta con puntos >= 5: +10; con menos: -5
+  penalizacion_paso: 0    # 0: sin penalización por paso
+  lava_mortal: true       # intentar moverse a una lava acaba la partida
+  recompensa_lava: -10.0
+
+agentes:                  # hiperparámetros de cada agente (los de final.yaml)
+  qlearning:
+    params:
+      alpha: 0.05
+      gamma: 0.97
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]   # test intermedio cada 100 episodios, con 10 partidas
+  sarsa:
+    params:
+      alpha: 0.02
+      gamma: 0.99
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]
+  expected_sarsa:
+    params:
+      alpha: 0.02
+      gamma: 0.9
+      epsilon_max: 1.0
+      epsilon_min: 0.01
+      epsilon_percentage: 0.25
+      training_tests: [100, 10]
+
+total_episodes_train: 20000
+total_episodes_test: 100
+# modelos: models/lava/qtable_<agente>_nivel2_semilla<s>.pkl
+# resultados: results/lava/train_<agente>_nivel2_semilla<s>_<fecha>.json
