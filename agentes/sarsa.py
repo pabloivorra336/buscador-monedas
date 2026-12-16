@@ -49,10 +49,11 @@ class SARSA():
         epsilons = []
         rewards_train = []
         rewards_inline_test = []
-        # cómo acaba cada episodio: victoria (True/False), puntos y pasos
+        # cómo acaba cada episodio: victoria (True/False), puntos, pasos y lava (True/False)
         victorias_train = []
         puntos_train = []
         pasos_train = []
+        lava_train = []
         avg_window = 500
         test_every, test_episodes = self.training_tests
         # Training loop
@@ -91,6 +92,7 @@ class SARSA():
             victorias_train.append(info['victoria'])
             puntos_train.append(info['puntos'])
             pasos_train.append(n_steps)
+            lava_train.append(info['lava'])
             # Reduce epsilon (less exploration, more exploitation as time goes on)
             epsilons.append(epsilon_greedy.epsilon)
             epsilon_greedy.step()
@@ -98,7 +100,7 @@ class SARSA():
             pbar.set_postfix(mean_train_reward=np.mean(rewards_train[-avg_window:]),
                              epsilon=epsilon_greedy.epsilon,
                              mean_test_reward=np.mean(rewards_test_temp))
-        return rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train, pasos_train
+        return rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train, pasos_train, lava_train
 
     def update_q_table(self, state_d, action, next_state_d, next_action, reward, done):
         if not done:

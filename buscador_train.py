@@ -38,7 +38,7 @@ def model_filename(config):
 
 
 def save_results(config, rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train,
-                 pasos_train, results_test, results_aleatorio, results_heuristico, tiempo_train):
+                 pasos_train, lava_train, results_test, results_aleatorio, results_heuristico, tiempo_train):
     """
     Guarda los resultados en results/ como JSON (como save_results de la práctica 7B).
     """
@@ -60,6 +60,7 @@ def save_results(config, rewards_train, rewards_inline_test, epsilons, victorias
         "victorias_train": [bool(v) for v in victorias_train],
         "puntos_train": [float(p) for p in puntos_train],
         "pasos_train": [int(n) for n in pasos_train],
+        "lava_train": [bool(l) for l in lava_train],
         # test voraz (ε = 0) del agente entrenado
         "rewards_test": [float(r) for r in results_test],
         "mean_reward": float(np.mean(results_test)),
@@ -124,7 +125,7 @@ def train_test(config):
     agente = AGENTES[config['agente']](environment=environment, params=params)
     print('LET US LEARN NOW!')
     t0 = time.time()
-    rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train, pasos_train = \
+    rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train, pasos_train, lava_train = \
         agente.train(total_episodes=total_episodes_train)
     tiempo_train = time.time() - t0
     os.makedirs(os.path.dirname(model_filename(config)), exist_ok=True)
@@ -135,7 +136,8 @@ def train_test(config):
     results_aleatorio = test_referencia(Aleatorio, config)
     results_heuristico = test_referencia(Heuristico, config)
     filename = save_results(config, rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train,
-                            pasos_train, results_test, results_aleatorio, results_heuristico, tiempo_train)
+                            pasos_train, lava_train, results_test, results_aleatorio, results_heuristico,
+                            tiempo_train)
     print('Test voraz:', np.mean(results_test), '+-', np.std(results_test),
           '| Tiempo de entrenamiento: {0:.1f} s'.format(tiempo_train))
     print('Resultados guardados en', filename)
