@@ -40,7 +40,7 @@ def curvas(resultados, clave):
     for metodo in METODOS:
         por_semilla = np.array([media_movil(np.array(r[clave], dtype=float), VENTANA)
                                 for r in resultados[metodo]])
-        salida[metodo] = (np.mean(por_semilla, axis=0), np.std(por_semilla, axis=0))
+        salida[metodo] = (np.mean(por_semilla, axis=0), np.std(por_semilla, axis=0, ddof=1))
     return salida
 
 
@@ -61,7 +61,7 @@ def figura_curvas(resultados):
     plt.axhline(heuristico, color="black", linestyle="-.", label="Heurístico (%.1f)" % heuristico)
     plt.axhline(MAXIMO, color="red", linestyle=(0, (5, 1)),
                 label="Referencia: máximo exacto (%d)" % MAXIMO)
-    plt.title("Curvas de aprendizaje, nivel 2 (media ± desviación, 10 semillas (10-19))")
+    plt.title("Curvas de aprendizaje, nivel 2 (media ± desviación (ddof = 1), 10 semillas (10-19))")
     plt.xlabel("Episodios de entrenamiento")
     plt.ylabel("Recompensa de entrenamiento (media móvil de %d episodios)" % VENTANA)
     # Leyenda en el hueco libre: a la derecha, justo encima de la línea del aleatorio
