@@ -11,7 +11,10 @@ import numpy as np
 METODOS = ["qlearning", "sarsa", "expected_sarsa"]
 VENTANA = 100          # episodios de la ventana móvil
 UMBRAL_EXITO = 0.8     # tasa de victorias para dar el umbral por alcanzado
-RECOMPENSA_VICTORIA = 15  # con penalizacion_paso = 0: victoria <=> recompensa >= 15
+# Victoria = llegar a la meta con >= 5 puntos. Eso da puntos + 10 >= 15.
+# Ninguna otra partida llega a 15: la suma máxima de monedas (3 oros + 3 cobres = 12) es menor.
+# Solo vale con penalizacion_paso = 0 (la penalización restaría en cada paso).
+RECOMPENSA_VICTORIA = 15
 DDOF = 1               # desviación típica muestral entre semillas
 TRAMO_INICIO = 15000   # tramo del entrenamiento para el éxito medio: episodios 15001 a 20000
 TRAMO_FIN = 20000
@@ -287,7 +290,7 @@ if __name__ == "__main__":
         "metodos": analisis,
     }
     nombre = os.path.join("results", "analisis_final.json")
-    with open(nombre, "w") as f:
+    with open(nombre, "w", encoding="utf-8") as f:
         json.dump(salida, f, indent=2, ensure_ascii=False)
     print("\nGuardado en", nombre)
 
