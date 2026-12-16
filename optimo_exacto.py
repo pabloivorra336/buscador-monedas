@@ -1,19 +1,24 @@
 import os
 import json
 from collections import deque
-from entorno.mapa import MAPA
-from entorno.buscador_env import jugar_ruta
+from entorno.mapa import MAPA, VALORES_MONEDAS, LETRA_FOUR_ROOM
+from entorno.buscador_env import jugar_ruta, make_env
 
 # Búsqueda exacta del máximo de recompensa del nivel 2:
 # umbral 5, límite 50 pasos, lava como muro y sin penalización por paso.
 # Estado = (fila, columna, monedas cogidas). Las acciones son deterministas,
 # así que una búsqueda en anchura (BFS) da el mínimo de pasos para llegar a cada estado.
-UMBRAL_PUNTOS = 5
-LIMITE_PASOS = 50
-RECOMPENSA_META = 10.0
-RECOMPENSA_META_SIN_UMBRAL = -5.0
-RECOMPENSA_TIEMPO = -10.0
-VALOR = {'O': 3.0, 'C': 1.0, 'V': -5.0}
+PARAMS = {'nivel': 2, 'umbral_puntos': 5, 'limite_pasos': 50}
+LIMITE_PASOS = PARAMS['limite_pasos']
+# Las reglas se leen del wrapper y de entorno/mapa.py (no se copian a mano)
+_wrapper = make_env(params=PARAMS)
+UMBRAL_PUNTOS = _wrapper.umbral_puntos
+RECOMPENSA_META = _wrapper.recompensa_meta
+RECOMPENSA_META_SIN_UMBRAL = _wrapper.recompensa_meta_sin_umbral
+RECOMPENSA_TIEMPO = _wrapper.recompensa_tiempo
+_wrapper.close()
+# valor de cada letra: O -> objeto 1 -> VALORES_MONEDAS[0], C -> 2 -> [1], V -> 3 -> [2]
+VALOR = {letra: float(VALORES_MONEDAS[int(LETRA_FOUR_ROOM[letra]) - 1]) for letra in 'OCV'}
 # 0 izquierda, 1 arriba, 2 derecha, 3 abajo (como en Four Room)
 MOVIMIENTOS = {0: (0, -1), 1: (-1, 0), 2: (0, 1), 3: (1, 0)}
 
@@ -105,8 +110,85 @@ def ruta_con_recompensas(acciones, puntos_ruta):
     return ruta
 
 
+def validar_con_entorno(pasos, anterior):
+    """
+    Validación cruzada del modelo de la BFS con el entorno real (make_env, nivel 2).
+    Para cada estado alcanzable en <= LIMITE_PASOS - 1 pasos (sin la meta) y cada acción:
+    juega en el entorno la ruta de la BFS hasta ese estado, da la acción y compara
+    la observación, la recompensa, terminated y truncated con lo que predice el modelo.
+    Devuelve los contadores de cobertura de cada caso.
+    """
+    contadores = {'choque_lava': 0, 'choque_borde': 0, 'envenenada': 0,
+                  'meta_con_umbral': 0, 'meta_sin_umbral': 0, 'tiempo_agotado': 0}
+    transiciones = 0
+    environment = make_env(params=PARAMS)
+    estados = [e for e in pasos if e[0] != META and pasos[e] <= LIMITE_PASOS - 1]
+    for estado in estados:
+        casilla, cogidas = estado
+        acciones = reconstruir_ruta(anterior, estado)
+        for action in MOVIMIENTOS:
+            # 1) entorno real: ruta hasta el estado y luego la acción
+            environment.reset(seed=0)
+            for a in acciones:
+                obs, reward, terminated, truncated, info = environment.step(a)
+                assert not (terminated or truncated)
+            obs, reward, terminated, truncated, info = environment.step(action)
+
+            # 2) modelo de la BFS
+            nueva = mover(casilla, action)
+            nuevas_cogidas = list(cogidas)
+            reward_modelo = 0.0
+            if nueva in MONEDAS and not cogidas[MONEDAS.index(nueva)]:
+                nuevas_cogidas[MONEDAS.index(nueva)] = 1
+                reward_modelo = VALOR[MAPA[nueva[0]][nueva[1]]]
+            terminated_modelo = nueva == META
+            truncated_modelo = pasos[estado] + 1 == LIMITE_PASOS
+            if terminated_modelo:
+                reward_modelo = RECOMPENSA_META if puntos(cogidas) >= UMBRAL_PUNTOS else RECOMPENSA_META_SIN_UMBRAL
+            elif truncated_modelo:
+                reward_modelo += RECOMPENSA_TIEMPO
+
+            # 3) comparación
+            obs_modelo = [nueva[0], nueva[1]] + nuevas_cogidas
+            assert list(obs) == obs_modelo, (estado, action, list(obs), obs_modelo)
+            assert reward == reward_modelo, (estado, action, reward, reward_modelo)
+            assert terminated == terminated_modelo, (estado, action)
+            assert truncated == truncated_modelo, (estado, action)
+            transiciones += 1
+
+            # 4) cobertura: qué caso se ha comprobado
+            f = casilla[0] + MOVIMIENTOS[action][0]
+            c = casilla[1] + MOVIMIENTOS[action][1]
+            if f < 0 or f >= FILAS or c < 0 or c >= COLUMNAS:
+                contadores['choque_borde'] += 1
+            elif MAPA[f][c] == 'L':
+                contadores['choque_lava'] += 1
+            if nueva in MONEDAS and not cogidas[MONEDAS.index(nueva)] and MAPA[nueva[0]][nueva[1]] == 'V':
+                contadores['envenenada'] += 1
+            if terminated_modelo:
+                if puntos(cogidas) >= UMBRAL_PUNTOS:
+                    contadores['meta_con_umbral'] += 1
+                else:
+                    contadores['meta_sin_umbral'] += 1
+            elif truncated_modelo:
+                contadores['tiempo_agotado'] += 1
+    environment.close()
+    # cada caso se ha comprobado al menos una vez
+    for clave in contadores:
+        assert contadores[clave] > 0, 'Caso sin cubrir: ' + clave
+    return len(estados), transiciones, contadores
+
+
 if __name__ == "__main__":
     pasos, anterior = bfs()
+
+    # Validación cruzada del modelo con el entorno real
+    n_estados, transiciones, contadores = validar_con_entorno(pasos, anterior)
+    print('Validación cruzada con el entorno real: %d estados x 4 acciones = %d transiciones, todas OK'
+          % (n_estados, transiciones))
+    print('Cobertura:')
+    for clave in contadores:
+        print('  %6d  %s' % (contadores[clave], clave))
 
     # Estados alcanzables (cuatro definiciones)
     sin_meta = [e for e in pasos if e[0] != META]
@@ -150,8 +232,7 @@ if __name__ == "__main__":
     acciones = reconstruir_ruta(anterior, final)
     puntos_ruta = puntos(final[1])
     ruta = ruta_con_recompensas(acciones, puntos_ruta)
-    params = {'nivel': 2, 'umbral_puntos': UMBRAL_PUNTOS, 'limite_pasos': LIMITE_PASOS}
-    total, terminated, truncated, puntos_env, victoria = jugar_ruta(ruta, params)
+    total, terminated, truncated, puntos_env, victoria = jugar_ruta(ruta, PARAMS)
     assert terminated and victoria and total == maximo and puntos_env == puntos_ruta
 
     monedas_cogidas = ['%s (%d,%d)' % (MAPA[f][c], f, c) for (f, c), flag in zip(MONEDAS, final[1]) if flag]
@@ -175,6 +256,65 @@ if __name__ == "__main__":
         print('  %5.1f  %2d  %s' % (r, n, ', '.join('%s (%d,%d)' % (MAPA[f][c], f, c)
                                                    for (f, c), flag in zip(MONEDAS, e[1]) if flag)))
 
+    # (b) Máximo de recompensa SIN límite de pasos: todas las combinaciones que llegan a la meta
+    def_sin_limite = ('máximo de recompensa entre todas las combinaciones de monedas que llegan a la meta, '
+                      'sin límite de pasos (umbral 5, lava como muro, sin penalización por paso)')
+    combinaciones_sl = []
+    for e in meta:
+        p = puntos(e[1])
+        r = p + (RECOMPENSA_META if p >= UMBRAL_PUNTOS else RECOMPENSA_META_SIN_UMBRAL)
+        combinaciones_sl.append((r, pasos[e], e))
+    maximo_sl = max(r for r, _, _ in combinaciones_sl)
+    mejores_sl = [(r, n, e) for r, n, e in combinaciones_sl if r == maximo_sl]
+    _, n_pasos_sl, final_sl = min(mejores_sl, key=lambda x: x[1])
+    acciones_sl = reconstruir_ruta(anterior, final_sl)
+    puntos_sl = puntos(final_sl[1])
+    # make_env admite limite_pasos: se juega con límite n_pasos + 1 para que TimeLimit no corte
+    params_sl = dict(PARAMS, limite_pasos=n_pasos_sl + 1)
+    total_sl, terminated, truncated, puntos_env, victoria = jugar_ruta(
+        ruta_con_recompensas(acciones_sl, puntos_sl), params_sl)
+    assert terminated and not truncated and victoria and total_sl == maximo_sl and puntos_env == puntos_sl
+    monedas_sl = ['%s (%d,%d)' % (MAPA[f][c], f, c) for (f, c), flag in zip(MONEDAS, final_sl[1]) if flag]
+
+    print('(b) Definición:', def_sin_limite)
+    print('    Máximo de recompensa sin límite:', maximo_sl, '| Combinaciones con el máximo:', len(mejores_sl))
+    print('    Monedas cogidas:', ', '.join(monedas_sl), '| Puntos:', puntos_sl, '| Pasos mínimos:', n_pasos_sl)
+    print('    Acciones:', ''.join(str(a) for a in acciones_sl))
+    print('    Comprobado en el entorno real con límite %d: recompensa %.1f, victoria %s'
+          % (params_sl['limite_pasos'], total_sl, victoria))
+
+    # (c) Camino más corto a la meta (en pasos), con cualquier combinación de monedas
+    def_corto = ('mínimo de pasos desde el inicio hasta la meta, con las monedas que pise ese camino '
+                 '(nivel 2, umbral 5, límite 50, lava como muro, sin penalización por paso)')
+    n_corto = min(pasos[e] for e in meta)
+    caminos_cortos = []
+    for e in meta:
+        if pasos[e] == n_corto:
+            p = puntos(e[1])
+            r = p + (RECOMPENSA_META if p >= UMBRAL_PUNTOS else RECOMPENSA_META_SIN_UMBRAL)
+            acciones_c = reconstruir_ruta(anterior, e)
+            # se juega en el entorno real (24 < 50, cabe en el límite normal)
+            total_c, terminated, truncated, puntos_env, victoria = jugar_ruta(
+                ruta_con_recompensas(acciones_c, p), PARAMS)
+            assert terminated and total_c == r and puntos_env == p
+            caminos_cortos.append({
+                'monedas_cogidas': ['%s (%d,%d)' % (MAPA[f][c], f, c)
+                                    for (f, c), flag in zip(MONEDAS, e[1]) if flag],
+                'puntos': p,
+                'recompensa': r,
+                'victoria': victoria,
+                'acciones': acciones_c,
+            })
+
+    print('(c) Definición:', def_corto)
+    print('    Camino más corto a la meta:', n_corto, 'pasos | Combinaciones de monedas con ese mínimo:',
+          len(caminos_cortos))
+    for camino in caminos_cortos:
+        print('    Monedas:', ', '.join(camino['monedas_cogidas']) or 'ninguna', '| Puntos:', camino['puntos'],
+              '| Recompensa:', camino['recompensa'], '| Victoria:', camino['victoria'],
+              '| Acciones:', ''.join(str(a) for a in camino['acciones']))
+    print('    Comprobado en el entorno real (límite 50)')
+
     resultados = {
         'configuracion': {'nivel': 2, 'umbral_puntos': UMBRAL_PUNTOS, 'limite_pasos': LIMITE_PASOS,
                           'lava_mortal': False, 'penalizacion_paso': 0.0},
@@ -188,7 +328,25 @@ if __name__ == "__main__":
         'pasos_minimos': n_pasos,
         'acciones': acciones,
         'comprobado_en_entorno': True,
+        'validacion_cruzada': {'estados': n_estados, 'transiciones': transiciones, 'cobertura': contadores},
         'cota_sin_meta': cota_sin_meta,
+        'maximo_sin_limite': {
+            'definicion': def_sin_limite,
+            'maximo': maximo_sl,
+            'combinaciones_con_maximo': len(mejores_sl),
+            'monedas_cogidas': monedas_sl,
+            'puntos': puntos_sl,
+            'pasos_minimos': n_pasos_sl,
+            'acciones': acciones_sl,
+            'comprobado_en_entorno': True,
+            'limite_pasos_validacion': params_sl['limite_pasos'],
+        },
+        'camino_mas_corto': {
+            'definicion': def_corto,
+            'pasos': n_corto,
+            'caminos': caminos_cortos,
+            'comprobado_en_entorno': True,
+        },
     }
     with open(os.path.join('results', 'optimo_exacto.json'), 'w', encoding='utf-8') as f:
         json.dump(resultados, f, indent=4, ensure_ascii=False)
