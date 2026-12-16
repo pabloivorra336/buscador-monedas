@@ -48,7 +48,7 @@ def test_human(config_file):
                     next_state, reward, terminated, truncated, info = environment.step(action)
                     total_reward += reward
                     n_steps += 1
-                    print(f"Paso {n_steps}/{limite_pasos}: recompensa {reward:+.1f}"
+                    print(f"Paso {n_steps}/{limite_pasos}: recompensa {reward:+.2f}"
                           f" | puntos {info['puntos']:.0f}")
                     if terminated or truncated:
                         if info['lava']:
