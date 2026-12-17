@@ -1,3 +1,6 @@
+"""
+Mapa del juego, valores de las monedas y su traducción al formato maze de Four Room.
+"""
 import numpy as np
 
 # Mapa del juego (18 filas x 6 columnas).

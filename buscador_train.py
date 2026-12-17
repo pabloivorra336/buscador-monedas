@@ -1,3 +1,10 @@
+"""
+Entrenamiento de un agente (como lunar_lander_train.py de clase).
+Lee el YAML, fija las semillas, entrena, guarda la tabla Q en models/, hace el test voraz
+y los agentes de referencia (aleatorio y heurístico), y guarda todo en un JSON en results/
+(como save_results de clase).
+uso: python buscador_train.py [configs/base.yaml]
+"""
 from agentes.qlearning import QLearning
 from agentes.sarsa import SARSA
 from agentes.expected_sarsa import ExpectedSARSA
@@ -92,6 +99,10 @@ def test_referencia(clase, config):
 
 
 def plot_results(rewards_train, rewards_inline_test, epsilons, filter=False, window1=100, window2=5):
+    """
+    Como plot_results de clase. Ventanas de suavizado 100 (train) y 5 (tests): las de clase
+    (500 y 30) son mayores que el número de tests intermedios si hay pocos episodios.
+    """
     if filter:
         rewards_train = np.convolve(np.array(rewards_train), np.ones(window1)/window1, 'valid')
         rewards_inline_test = np.convolve(rewards_inline_test, np.ones(window2) / window2, mode='valid')
@@ -118,6 +129,7 @@ def train_test(config):
     random.seed(seed)
     np.random.seed(seed)
     environment = make_env(params=config['entorno'])
+    # la exploración usa action_space.sample()
     environment.action_space.seed(seed)
     environment.reset(seed=seed)
     total_episodes_train = config['total_episodes_train']
@@ -125,6 +137,7 @@ def train_test(config):
     agente = AGENTES[config['agente']](environment=environment, params=params)
     print('LET US LEARN NOW!')
     t0 = time.time()
+    # train devuelve 7 listas (en clase, 3): ver el docstring de train en agentes/
     rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train, pasos_train, lava_train = \
         agente.train(total_episodes=total_episodes_train)
     tiempo_train = time.time() - t0
@@ -145,6 +158,9 @@ def train_test(config):
 
 
 def train_agente(config_file):
+    """
+    Lee el YAML, entrena con train_test y dibuja las curvas.
+    """
     config = read_config(config_file)
     rewards_train, rewards_inline_test, epsilons, results_test, tiempo_train, filename = train_test(config)
     plot_results(rewards_train, rewards_inline_test, epsilons, filter=True)

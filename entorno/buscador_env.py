@@ -1,3 +1,9 @@
+"""
+Entorno del juego: Four Room de MO-Gymnasium con nuestro mapa (make_env) y un wrapper
+(BuscadorWrapper) que cambia recompensas y finales de partida, y dibuja la partida.
+También tiene las comprobaciones de cordura (rutas a mano y agente aleatorio).
+uso: python -m entorno.buscador_env
+"""
 import random
 import numpy as np
 import gymnasium as gym
@@ -101,6 +107,7 @@ class BuscadorWrapper(gym.Wrapper):
             # truncated: TimeLimit corta la partida al llegar a limite_pasos sin meta
             if truncated and self.nivel >= 2:
                 reward += self.recompensa_tiempo
+        # se suma en todos los pasos, también en la meta, la lava y el tiempo agotado
         reward += self.penalizacion_paso
         info['puntos'] = self.puntos
         info['victoria'] = victoria
@@ -119,6 +126,7 @@ def make_env(params={}, render_mode=None):
     nivel = params.get('nivel', 1)
     limite_pasos = params.get('limite_pasos', 200 if nivel == 1 else 50)
     maze = mapa_a_maze(MAPA)
+    # max_episode_steps: el TimeLimit de gymnasium marca truncated al llegar al límite
     environment = mo_gym.make("four-room-v0", maze=maze, max_episode_steps=limite_pasos)
     return BuscadorWrapper(environment, params=params, render_mode=render_mode)
 

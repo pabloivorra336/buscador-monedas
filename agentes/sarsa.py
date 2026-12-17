@@ -1,6 +1,6 @@
 """
     SARSA tabular para «El buscador de monedas».
-    Copia de agentes/qlearning.py. Cambian train (la acción siguiente se
+    Copia de agentes/qlearning.py (estructura de QLearningD de clase). Cambian train (la acción siguiente se
     elige con la ε-greedy ANTES de actualizar) y update_q_table (objetivo
     r + γ·Q(s', a') en lugar de r + γ·max Q(s', ·)), y se añade el método
     choose_action (elige la acción con la ε-greedy).
@@ -23,7 +23,7 @@ class SARSA():
         # importante, la tabla Q la constituye un diccionario.
         # Devuelve ceros si se solicita una clave que no existe.
         self.q_table = defaultdict(lambda: np.zeros(self.action_size))
-        # Hyperparameters
+        # Hiperparámetros
         self.alpha = params.get('alpha', 0.5)
         self.gamma = params.get('gamma', 0.99)
         self.epsilon_max = params.get('epsilon_max', 1.0)
@@ -35,14 +35,28 @@ class SARSA():
     def choose_action(self, state_d, epsilon_greedy):
         """
         Política ε-greedy (la misma que usa Q-learning dentro de train).
+        Es un método porque SARSA usa la ε-greedy en dos sitios (antes del bucle y tras cada
+        paso); el pseudocódigo del Tema 6 lo llama igual.
         """
         if epsilon_greedy.random_action():
-            return self.env.action_space.sample()  # Explore
+            return self.env.action_space.sample()  # Explorar
         # En empates np.argmax elige la primera acción (0 = izquierda),
         # sobre todo en estados sin visitar, donde Q vale 0
-        return np.argmax(self.q_table[state_d])  # Exploit
+        return np.argmax(self.q_table[state_d])  # Explotar
 
     def train(self, total_episodes):
+        """
+        Entrena total_episodes episodios con la ε-greedy de clase (EpsilonGreedyGeom).
+        a' se elige con choose_action antes de actualizar.
+        Devuelve 7 listas (la versión de clase devuelve 3):
+          - rewards_train y epsilons: un valor por episodio (epsilons, el ε usado en ese episodio).
+          - rewards_inline_test: un valor cada training_tests[0] episodios, la media de
+            training_tests[1] partidas voraces.
+          - victorias_train, puntos_train, pasos_train: cómo acaba cada episodio, para medir la tasa
+            de victorias y los episodios hasta el umbral sin volver a jugar (Paso 7).
+          - lava_train: si el episodio acabó en lava (Paso 21). Se devuelve como lista y no como
+            atributo, igual que victorias_train.
+        """
         epsilon_greedy = EpsilonGreedyGeom(epsilon_max=self.epsilon_max, epsilon_min=self.epsilon_min,
                                            total_episodes=total_episodes, percentage_target=self.epsilon_percentage)
         print("Training started!\n\n")
@@ -56,7 +70,7 @@ class SARSA():
         lava_train = []
         avg_window = 500
         test_every, test_episodes = self.training_tests
-        # Training loop
+        # Bucle de entrenamiento
         pbar = tqdm(range(total_episodes), desc='SARSA train')
         for episode in pbar:
             state, info = self.env.reset()
@@ -66,7 +80,7 @@ class SARSA():
             total_reward = 0
             n_steps = 0
             while True:
-                # Take action, observe new state and reward
+                # Ejecuta la acción y observa el nuevo estado y la recompensa
                 next_state, reward, terminated, truncated, info = self.env.step(action)
                 total_reward += reward
                 n_steps += 1
@@ -80,7 +94,7 @@ class SARSA():
                 self.update_q_table(state_d, action, next_state_d, next_action, reward, done)
                 if done:
                     break
-                # Move to next state (y la acción siguiente es la que se ejecuta)
+                # Pasa al estado siguiente (y la acción siguiente es la que se ejecuta)
                 state_d = next_state_d
                 action = next_action
             # tests intermedios (voraces) según training_tests
@@ -93,7 +107,7 @@ class SARSA():
             puntos_train.append(info['puntos'])
             pasos_train.append(n_steps)
             lava_train.append(info['lava'])
-            # Reduce epsilon (less exploration, more exploitation as time goes on)
+            # Reduce ε (menos exploración y más explotación con el tiempo)
             epsilons.append(epsilon_greedy.epsilon)
             epsilon_greedy.step()
             # Añade información a la barra: media móvil de las últimas 500 recompensas de entrenamiento
@@ -103,6 +117,9 @@ class SARSA():
         return rewards_train, rewards_inline_test, epsilons, victorias_train, puntos_train, pasos_train, lava_train
 
     def update_q_table(self, state_d, action, next_state_d, next_action, reward, done):
+        """
+        Objetivo r + γ·Q(s', a'). Si done, Q(s') = 0.
+        """
         if not done:
             # SARSA: objetivo r + γ·Q(s', a'), con a' la acción que se va a ejecutar
             self.q_table[state_d][action] = self.q_table[state_d][action] + \
@@ -115,24 +132,27 @@ class SARSA():
                                              self.alpha * (reward - self.q_table[state_d][action]))
 
     def test(self, total_episodes):
+        """
+        Test voraz (ε = 0). Devuelve la recompensa total de cada partida.
+        """
         results_test = []
         for episode in range(total_episodes):
             state, info = self.env.reset()
             state_d = self.clave_estado(state)
             total_reward = 0
             while True:
-                # Greedy action selection
+                # Elección voraz de la acción
                 # En empates np.argmax elige la primera acción (0 = izquierda),
                 # sobre todo en estados sin visitar, donde Q vale 0
-                action = np.argmax(self.q_table[state_d])  # Exploit
-                # Take action, observe new state and reward
+                action = np.argmax(self.q_table[state_d])  # Explotar
+                # Ejecuta la acción y observa el nuevo estado y la recompensa
                 next_state, reward, terminated, truncated, info = self.env.step(action)
                 total_reward += reward
                 next_state_d = self.clave_estado(next_state)
                 # (no hace falta time.sleep: con render 'human' el wrapper ya espera en cada paso)
                 if terminated or truncated:
                     break
-                # Move to the next state
+                # Pasa al estado siguiente
                 state_d = next_state_d
             results_test.append(total_reward)
         return results_test
