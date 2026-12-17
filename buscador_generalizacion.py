@@ -28,7 +28,6 @@ SALIDA_JSON = os.path.join('results', 'generalizacion.json')
 SALIDA_MD = os.path.join('results', 'tabla_generalizacion.md')
 TOLERANCIA = 1e-9
 REFERENCIAS = ['aleatorio', 'heuristico']
-CLASES_REFERENCIA = {'aleatorio': Aleatorio, 'heuristico': Heuristico}
 FINALES = ['victoria', 'meta_sin_umbral', 'tiempo_agotado']
 # (clave, nombre en la tabla); pct_no_vistos solo existe para los métodos con tabla Q
 MEDIDAS = [('victoria', 'Victoria'), ('puntos', 'Puntos'), ('pasos', 'Pasos'), ('recompensa', 'Recompensa'),

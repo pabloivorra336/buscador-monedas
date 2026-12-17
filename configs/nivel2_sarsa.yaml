@@ -17,7 +17,7 @@ params:                   # hiperparámetros del agente
   epsilon_percentage: 0.25
   training_tests: [100, 10]   # test intermedio cada 100 episodios, con 10 partidas
 
-total_episodes_train: 20000    # PROVISIONAL: lo fijo yo antes del entrenamiento largo
+total_episodes_train: 20000
 total_episodes_test: 100
 
 barrido:                  # solo lo usa buscador_train_opt.py (barrido α–γ)

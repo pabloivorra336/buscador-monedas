@@ -10,7 +10,7 @@ def test_human(config_file):
     # Mismo entorno y wrapper que el agente; render propio (entorno/render.py)
     config = read_config(config_file)
     environment = make_env(params=config['entorno'], render_mode='human')
-    # Initialize Pygame to capture keyboard input
+    # Inicializar pygame para leer el teclado
     pygame.init()
     # Acciones de Four Room:
     # 0: izquierda | 1: arriba | 2: derecha | 3: abajo
@@ -64,7 +64,7 @@ def test_human(config_file):
                             print("Fin: límite de pasos.")
                         print(f"Recompensa total: {total_reward:.2f} | Puntos: {info['puntos']:.0f}"
                               f" | Pasos: {n_steps}")
-                        time.sleep(1)  # Brief pause before restarting
+                        time.sleep(1)  # pausa breve antes de reiniciar
                         state, info = environment.reset()
                         total_reward = 0
                         n_steps = 0
