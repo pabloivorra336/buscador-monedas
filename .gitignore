@@ -227,3 +227,10 @@ __marimo__/
 referencia_clase/
 # Configuración de PyCharm
 .idea/
+# Salida HTML generada por los scripts de resultados
+results/buscador_train.html
+# Fuente de la memoria (R Markdown) y archivos de compilación: solo se sube el PDF
+memoria/*.Rmd
+memoria/*.tex
+memoria/*_files/
+memoria/*_cache/
