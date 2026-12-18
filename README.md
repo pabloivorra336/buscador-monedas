@@ -118,7 +118,9 @@ conda activate buscador
 pip install -r requirements.txt
 ```
 
-**Opción B: venv** (sin conda; necesita Python 3.11 instalado):
+En Windows, si `conda activate` falla en PowerShell, abre **Anaconda Prompt** (en el menú Inicio) y escribe ahí los mismos comandos.
+
+**Opción B: venv** (Windows, sin conda; necesita Python 3.11 instalado):
 
 ```bash
 git clone https://github.com/pabloivorra336/buscador-monedas
@@ -148,6 +150,32 @@ python -m scripts.comprobar_scripts.comprobar_reproducibilidad
 ```
 
 El primero debe acabar con `TODOS LOS TESTS OK` (unos 5 s). El segundo, con `REPRODUCIBILIDAD OK` (unos 10 s). Ninguno escribe en `results/` ni en `models/`. Más detalles en el apartado 9.
+
+### 2.1. Guía rápida: qué comando para cada situación
+
+Todos se lanzan desde la raíz del repositorio, con el entorno activado. ⚠️ = entrena y cambia `models/` o `results/`: hazlo en una **copia** del repositorio (apartado 6, «Antes de reentrenar»).
+
+| Quiero… | Comando |
+|---|---|
+| Instalar | Opción A u opción B de arriba. |
+| Comprobar que todo funciona (< 1 min) | `python -m scripts.comprobar_scripts.tests`<br>`python -m scripts.comprobar_scripts.comprobar_reproducibilidad` |
+| Ver un agente jugando, una demo (~12 s: 46 pasos a 4 por segundo) | `python -m scripts.evaluacion_scripts.buscador_test configs/final.yaml qlearning 10 human 1` |
+| Jugar yo | `python -m scripts.comprobar_scripts.buscador_test_human configs/nivel2.yaml` |
+| Regenerar las tablas y figuras de la memoria sin reentrenar (~2–3 min en total) | Pasos F, G y H del apartado 6, en ese orden. |
+| Probar un modelo concreto (~4 s) | `python -m scripts.evaluacion_scripts.buscador_test configs/lava.yaml sarsa 13`<br>(YAML del caso, agente `qlearning`/`sarsa`/`expected_sarsa` y semilla 10–19) |
+| ⚠️ Reentrenar un solo agente, rápido (~15 s) | `python -m scripts.entrenar_scripts.buscador_train configs/nivel2.yaml` |
+| ⚠️ Reproducir todo el experimento final (~9 min) | `python -m scripts.entrenar_scripts.buscador_final configs/final.yaml`<br>No empieza si ya existen los modelos: bórralos antes en la copia. |
+| ⚠️ Repetir un barrido de hiperparámetros (~17–30 min cada uno) | `python -m scripts.entrenar_scripts.buscador_train_opt configs/fino_qlearning.yaml`<br>(los 6 YAML, en el paso B del apartado 6) |
+
+### 2.2. Si algo falla
+
+| Problema | Solución |
+|---|---|
+| `conda activate` falla en PowerShell. | Usa **Anaconda Prompt** en lugar de PowerShell. O, sin activar, lanza cada comando con `conda run -n buscador --no-capture-output python -m <modulo> [argumentos]`. |
+| `No module named 'entorno'` (o `'agentes'`, `'libAI'`, `'scripts'`). | Ejecuta desde la **raíz** del repositorio (la carpeta `buscador-monedas`) y **como módulo**: `python -m scripts.evaluacion_scripts.buscador_test`, no `python scripts/evaluacion_scripts/buscador_test.py`. |
+| Versión de Python incorrecta (por ejemplo, `pip install -r requirements.txt` falla). | El trabajo solo se ha probado con **Python 3.11** (3.11.18). Crea el entorno con `conda create -n buscador python=3.11` o `py -3.11 -m venv .venv`, actívalo e instala de nuevo. |
+| La ventana de pygame no se abre o se cierra. | Con `conda run`, añade `--no-capture-output` (en el modo humano hace falta). La ventana de `buscador_test ... human 1` se cierra sola al acabar la partida: para ver más, sube el último número (partidas). En el modo humano, `Esc` o cerrar la ventana sale del juego. |
+| Un script de entrenamiento no empieza porque ya existen modelos. | Es a propósito: `buscador_final`, `buscador_lava` y `buscador_penalizacion` no sobrescriben (tampoco `diagnostico_semillas` si existe su JSON). Trabaja en una **copia** del repositorio y borra ahí sus `.pkl` y sus `train_*.json` (apartado 6, «Antes de reentrenar»). |
 
 ---
 
@@ -647,8 +675,9 @@ En este trabajo se ha usado IA generativa: Claude en el chat y Claude Code en la
 
 ## 13. Referencias
 
-- Sutton, R. S. y Barto, A. G. (2018). *Reinforcement Learning: An Introduction* (2.ª ed.). MIT Press.
-- van Seijen, H., van Hasselt, H., Whiteson, S. y Wiering, M. (2009). A theoretical and empirical analysis of Expected Sarsa. En *2009 IEEE Symposium on Adaptive Dynamic Programming and Reinforcement Learning (ADPRL)*, pp. 177–184.
-- Watkins, C. J. C. H. y Dayan, P. (1992). Q-learning. *Machine Learning*, 8(3–4), 279–292.
-- Felten, F., Alegre, L. N., Nowé, A., Bazzan, A. L. C., Talbi, E. G., Danoy, G. y da Silva, B. C. (2023). A Toolkit for Reliable Benchmarking and Research in Multi-Objective Reinforcement Learning. En *Proceedings of the 37th Conference on Neural Information Processing Systems (NeurIPS 2023)*. (Cita que pide el README de MO-Gymnasium.)
-- Material de las prácticas 6, 7A y 7B y del Tema 6 de Introducción a la IA (UMH).
+1. Felten, F., Alegre, L. N., Nowé, A., Bazzan, A. L. C., Talbi, E. G., Danoy, G., y da Silva, B. C. (2023). A toolkit for reliable benchmarking and research in multi-objective reinforcement learning. *Advances in Neural Information Processing Systems, 36*. <https://papers.neurips.cc/paper_files/paper/2023/file/4aa8891583f07ae200ba07843954caeb-Paper-Datasets_and_Benchmarks.pdf>
+2. Sutton, R. S., y Barto, A. G. (2018). *Reinforcement learning: An introduction* (2.ª ed.). MIT Press.
+3. van Seijen, H., van Hasselt, H., Whiteson, S., y Wiering, M. (2009). A theoretical and empirical analysis of Expected Sarsa. En *2009 IEEE Symposium on Adaptive Dynamic Programming and Reinforcement Learning* (pp. 177–184). IEEE. <https://doi.org/10.1109/ADPRL.2009.4927542>
+4. Watkins, C. J. C. H., y Dayan, P. (1992). Q-learning. *Machine Learning, 8*(3–4), 279–292. <https://doi.org/10.1007/BF00992698>
+
+**Material de las prácticas:** prácticas 6, 7A y 7B y Tema 6 de Introducción a la IA (UMH).
