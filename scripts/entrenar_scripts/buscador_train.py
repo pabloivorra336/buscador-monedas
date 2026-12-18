@@ -3,7 +3,7 @@ Entrenamiento de un agente (como lunar_lander_train.py de clase).
 Lee el YAML, fija las semillas, entrena, guarda la tabla Q en models/, hace el test voraz
 y los agentes de referencia (aleatorio y heurístico), y guarda todo en un JSON en results/
 (como save_results de clase).
-uso: python buscador_train.py [configs/base.yaml]
+uso: python -m scripts.entrenar_scripts.buscador_train [configs/base.yaml]
 """
 from agentes.qlearning import QLearning
 from agentes.sarsa import SARSA
@@ -167,6 +167,6 @@ def train_agente(config_file):
 
 
 if __name__ == "__main__":
-    # uso: python buscador_train.py [configs/base.yaml]
+    # uso: python -m scripts.entrenar_scripts.buscador_train [configs/base.yaml]
     config_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join('configs', 'base.yaml')
     train_agente(config_file)

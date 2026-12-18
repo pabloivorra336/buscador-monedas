@@ -1,5 +1,5 @@
 from entorno.buscador_env import make_env
-from buscador_train import read_config, model_filename, AGENTES
+from scripts.entrenar_scripts.buscador_train import read_config, model_filename, AGENTES
 import matplotlib.pyplot as plt
 import numpy as np
 import random
@@ -42,8 +42,8 @@ def test_agente(config_file, agente=None, semilla=None, render_mode=None, partid
 
 
 if __name__ == "__main__":
-    # uso: python buscador_test.py [config] [agente] [semilla] [human] [partidas]
-    # ej. demo: python buscador_test.py configs/final.yaml expected_sarsa 10 human 2
+    # uso: python -m scripts.evaluacion_scripts.buscador_test [config] [agente] [semilla] [human] [partidas]
+    # ej. demo: python -m scripts.evaluacion_scripts.buscador_test configs/final.yaml expected_sarsa 10 human 2
     config_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join('configs', 'base.yaml')
     agente = sys.argv[2] if len(sys.argv) > 2 else None
     semilla = int(sys.argv[3]) if len(sys.argv) > 3 else None

@@ -8,10 +8,10 @@ import time
 import numpy as np
 
 from libAI.epsilon_greedy import EpsilonGreedy
-from buscador_train import model_filename, AGENTES
-from analisis_final import METODOS, NOMBRES, DDOF
-from analisis_lava import proporcion_tramo, estadisticas, formato, lineas_tabla_md
-from analisis_casos import CASOS, TOLERANCIA, cargar_caso, comprobar_iguales
+from scripts.entrenar_scripts.buscador_train import model_filename, AGENTES
+from scripts.figuras_scripts.analisis_final import METODOS, NOMBRES, DDOF
+from scripts.figuras_scripts.analisis_lava import proporcion_tramo, estadisticas, formato, lineas_tabla_md
+from scripts.figuras_scripts.analisis_casos import CASOS, TOLERANCIA, cargar_caso, comprobar_iguales
 from entorno.buscador_env import make_env
 
 # Robustez con exploración en el test (criterios fijados antes de ver resultados).

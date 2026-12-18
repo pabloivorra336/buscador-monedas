@@ -1,5 +1,5 @@
 from entorno.buscador_env import make_env
-from buscador_train import read_config
+from scripts.entrenar_scripts.buscador_train import read_config
 import pygame
 import time
 import os
@@ -73,6 +73,6 @@ def test_human(config_file):
 
 
 if __name__ == "__main__":
-    # uso: python buscador_test_human.py [configs/base.yaml]
+    # uso: python -m scripts.comprobar_scripts.buscador_test_human [configs/base.yaml]
     config_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join('configs', 'base.yaml')
     test_human(config_file)

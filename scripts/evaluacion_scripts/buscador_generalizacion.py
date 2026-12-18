@@ -17,12 +17,12 @@ import time
 
 import numpy as np
 
-from buscador_train import read_config, model_filename, AGENTES
-from analisis_final import METODOS, NOMBRES, DDOF
-from analisis_lava import estadisticas, lineas_tabla_md
+from scripts.entrenar_scripts.buscador_train import read_config, model_filename, AGENTES
+from scripts.figuras_scripts.analisis_final import METODOS, NOMBRES, DDOF
+from scripts.figuras_scripts.analisis_lava import estadisticas, lineas_tabla_md
 from agentes.aleatorio import Aleatorio
 from agentes.heuristico import Heuristico
-from mapas_variantes import MAPAS_FILENAME, make_env_mapa
+from scripts.evaluacion_scripts.mapas_variantes import MAPAS_FILENAME, make_env_mapa
 
 SALIDA_JSON = os.path.join('results', 'generalizacion.json')
 SALIDA_MD = os.path.join('results', 'tabla_generalizacion.md')
@@ -354,6 +354,6 @@ def generalizacion(config_file):
 
 
 if __name__ == "__main__":
-    # uso: python buscador_generalizacion.py [configs/generalizacion.yaml]
+    # uso: python -m scripts.evaluacion_scripts.buscador_generalizacion [configs/generalizacion.yaml]
     config_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join('configs', 'generalizacion.yaml')
     generalizacion(config_file)

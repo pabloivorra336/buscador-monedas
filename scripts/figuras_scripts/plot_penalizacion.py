@@ -12,11 +12,11 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 from entorno.buscador_env import make_env
-from buscador_train import model_filename, AGENTES
-from plot_policy import jugar_partida_voraz
-from plot_rutas_final import dibujar_mapa, dibujar_ruta, monedas_cogidas, VALOR
-from plot_final import COLORES
-from analisis_penalizacion import PENALIZACIONES, METODOS, NOMBRES, cargar_json, formato
+from scripts.entrenar_scripts.buscador_train import model_filename, AGENTES
+from scripts.figuras_scripts.plot_policy import jugar_partida_voraz
+from scripts.figuras_scripts.plot_rutas_final import dibujar_mapa, dibujar_ruta, monedas_cogidas, VALOR
+from scripts.figuras_scripts.plot_final import COLORES
+from scripts.figuras_scripts.analisis_penalizacion import PENALIZACIONES, METODOS, NOMBRES, cargar_json, formato
 
 # Marcador distinto por método (junto con el color, se distinguen en blanco y negro)
 MARCADORES = {"qlearning": "o", "sarsa": "s", "expected_sarsa": "^"}

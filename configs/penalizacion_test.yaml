@@ -3,7 +3,7 @@
 # Es una copia de configs/penalizacion.yaml con penalizacion_paso fijado a -0.25, la lista
 # semillas cambiada por semilla: 10 y la subcarpeta del modelo ya entrenado por buscador_penalizacion.py.
 # Uso:
-#   conda run -n buscador --no-capture-output python buscador_test.py configs\penalizacion_test.yaml qlearning 10 human 1
+#   conda run -n buscador --no-capture-output python -m scripts.evaluacion_scripts.buscador_test configs\penalizacion_test.yaml qlearning 10 human 1
 semilla: 10
 subcarpeta: penalizacion/paso_-0.25   # modelos en models/penalizacion/paso_-0.25/
 

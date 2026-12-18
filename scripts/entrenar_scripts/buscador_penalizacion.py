@@ -4,8 +4,8 @@ Para cada penalización, agente y semilla se hace un entrenamiento completo con 
 buscador_train.py. Los modelos y JSON van a la subcarpeta penalizacion/paso_<p>/ de models/ y
 results/, para no pisar los del experimento final ni entrar en sus patrones de glob.
 """
-from buscador_train import read_config, model_filename, train_test
-from buscador_final import config_ejecucion
+from scripts.entrenar_scripts.buscador_train import read_config, model_filename, train_test
+from scripts.entrenar_scripts.buscador_final import config_ejecucion
 import numpy as np
 import time
 import os
@@ -52,6 +52,6 @@ def train_penalizacion(config_file):
 
 
 if __name__ == "__main__":
-    # uso: python buscador_penalizacion.py [configs/penalizacion.yaml]
+    # uso: python -m scripts.entrenar_scripts.buscador_penalizacion [configs/penalizacion.yaml]
     config_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join('configs', 'penalizacion.yaml')
     train_penalizacion(config_file)

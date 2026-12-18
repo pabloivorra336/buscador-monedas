@@ -8,9 +8,9 @@ import time
 import numpy as np
 
 from entorno.buscador_env import make_env
-from buscador_train import model_filename, AGENTES
-from analisis_final import METODOS, NOMBRES, DDOF, VENTANA, UMBRAL_EXITO, episodio_hasta_umbral
-from analisis_lava import jugar_partida_lava, proporcion_tramo, estadisticas, formato, lineas_tabla_md
+from scripts.entrenar_scripts.buscador_train import model_filename, AGENTES
+from scripts.figuras_scripts.analisis_final import METODOS, NOMBRES, DDOF, VENTANA, UMBRAL_EXITO, episodio_hasta_umbral
+from scripts.figuras_scripts.analisis_lava import jugar_partida_lava, proporcion_tramo, estadisticas, formato, lineas_tabla_md
 
 # Comparación de los 4 casos (nivel 2, semillas 10 a 19, 3 métodos).
 # Criterios fijados antes de ver resultados.

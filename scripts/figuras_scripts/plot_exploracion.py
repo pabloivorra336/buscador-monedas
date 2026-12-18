@@ -5,7 +5,7 @@ import os
 
 import matplotlib.pyplot as plt
 
-from plot_final import METODOS, NOMBRES, COLORES, ESTILOS
+from scripts.figuras_scripts.plot_final import METODOS, NOMBRES, COLORES, ESTILOS
 
 if __name__ == "__main__":
     with open(os.path.join("results", "analisis_exploracion.json"), "r", encoding="utf-8") as f:

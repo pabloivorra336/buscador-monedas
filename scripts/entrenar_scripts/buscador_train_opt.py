@@ -4,7 +4,7 @@ Para cada pareja (alpha, gamma) y cada semilla se entrena un agente nuevo y se h
 un test voraz. Se guarda todo en un JSON (como save_results de la práctica 7B) y se
 dibuja un mapa de calor con la media del test.
 """
-from buscador_train import AGENTES, read_config
+from scripts.entrenar_scripts.buscador_train import AGENTES, read_config
 from entorno.buscador_env import make_env
 import matplotlib.pyplot as plt
 import numpy as np
@@ -115,6 +115,6 @@ def train_opt(config_file):
 
 
 if __name__ == "__main__":
-    # uso: python buscador_train_opt.py [configs/nivel2.yaml]
+    # uso: python -m scripts.entrenar_scripts.buscador_train_opt [configs/nivel2.yaml]
     config_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join('configs', 'nivel2.yaml')
     train_opt(config_file)

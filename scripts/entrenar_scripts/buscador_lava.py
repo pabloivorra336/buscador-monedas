@@ -4,8 +4,8 @@ Para cada agente y semilla se hace un entrenamiento completo con train_test de
 buscador_train.py, con lava_mortal = True. Los modelos y JSON van a la subcarpeta lava/
 de models/ y results/, para no pisar los del experimento final ni entrar en sus patrones de glob.
 """
-from buscador_train import read_config, model_filename, train_test
-from buscador_final import config_ejecucion
+from scripts.entrenar_scripts.buscador_train import read_config, model_filename, train_test
+from scripts.entrenar_scripts.buscador_final import config_ejecucion
 import numpy as np
 import time
 import os
@@ -67,6 +67,6 @@ def train_lava(config_file):
 
 
 if __name__ == "__main__":
-    # uso: python buscador_lava.py [configs/lava.yaml]
+    # uso: python -m scripts.entrenar_scripts.buscador_lava [configs/lava.yaml]
     config_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join('configs', 'lava.yaml')
     train_lava(config_file)

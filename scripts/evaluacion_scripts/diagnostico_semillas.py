@@ -9,10 +9,10 @@ import numpy as np
 
 from entorno.buscador_env import make_env
 from entorno.mapa import MAPA
-from buscador_train import model_filename, AGENTES
-from analisis_final import cargar_resultados, episodio_hasta_umbral, VENTANA, UMBRAL_EXITO
-from analisis_lava import jugar_partida_lava, proporcion_tramo, cargar_resultados_lava, TOLERANCIA
-from plot_policy import jugar_partida_voraz
+from scripts.entrenar_scripts.buscador_train import model_filename, AGENTES
+from scripts.figuras_scripts.analisis_final import cargar_resultados, episodio_hasta_umbral, VENTANA, UMBRAL_EXITO
+from scripts.figuras_scripts.analisis_lava import jugar_partida_lava, proporcion_tramo, cargar_resultados_lava, TOLERANCIA
+from scripts.figuras_scripts.plot_policy import jugar_partida_voraz
 
 # Diagnóstico de dos ejecuciones raras de Expected SARSA.
 # Caso A: semilla 16, sin lava ni penalización (results/ y models/ raíz).

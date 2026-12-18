@@ -5,9 +5,9 @@ import os
 import matplotlib.pyplot as plt
 import numpy as np
 
-from analisis_lava import cargar_resultados_lava
-from analisis_final import METODOS, NOMBRES, DDOF
-from plot_final import media_movil, COLORES, ESTILOS, VENTANA
+from scripts.figuras_scripts.analisis_lava import cargar_resultados_lava
+from scripts.figuras_scripts.analisis_final import METODOS, NOMBRES, DDOF
+from scripts.figuras_scripts.plot_final import media_movil, COLORES, ESTILOS, VENTANA
 
 TAMANO_LETRA = 15
 

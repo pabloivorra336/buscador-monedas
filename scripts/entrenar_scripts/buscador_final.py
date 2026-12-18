@@ -4,7 +4,7 @@ Para cada agente y cada semilla se hace un entrenamiento completo con train_test
 buscador_train.py: entrenamiento, test voraz, agentes de referencia, modelo (.pkl) y JSON.
 Además se guardan una vez los datos del ordenador en results/hardware_final.json.
 """
-from buscador_train import read_config, model_filename, train_test
+from scripts.entrenar_scripts.buscador_train import read_config, model_filename, train_test
 import numpy as np
 import platform
 import datetime
@@ -102,6 +102,6 @@ def train_final(config_file):
 
 
 if __name__ == "__main__":
-    # uso: python buscador_final.py [configs/final.yaml]
+    # uso: python -m scripts.entrenar_scripts.buscador_final [configs/final.yaml]
     config_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join('configs', 'final.yaml')
     train_final(config_file)

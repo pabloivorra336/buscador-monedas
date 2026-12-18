@@ -7,7 +7,7 @@
 from entorno.buscador_env import make_env
 from entorno.mapa import MAPA, LETRA_FOUR_ROOM
 from entorno.render import SUELO, LAVA, INICIO, META, REJILLA, NEGRO, COLOR_MONEDA
-from buscador_train import read_config, model_filename, AGENTES
+from scripts.entrenar_scripts.buscador_train import read_config, model_filename, AGENTES
 from matplotlib.patches import Rectangle, Circle
 import matplotlib.pyplot as plt
 import numpy as np
@@ -138,7 +138,7 @@ def plot_policy(agente_nombre, nivel):
 
 
 if __name__ == "__main__":
-    # uso: python plot_policy.py [agente] [nivel]   (por defecto: qlearning 2)
+    # uso: python -m scripts.figuras_scripts.plot_policy [agente] [nivel]   (por defecto: qlearning 2)
     agente_nombre = sys.argv[1] if len(sys.argv) > 1 else 'qlearning'
     nivel = int(sys.argv[2]) if len(sys.argv) > 2 else 2
     plot_policy(agente_nombre, nivel)

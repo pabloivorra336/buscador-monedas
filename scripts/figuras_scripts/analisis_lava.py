@@ -8,8 +8,8 @@ import sys
 import numpy as np
 
 from entorno.buscador_env import make_env
-from buscador_train import model_filename, AGENTES
-from analisis_final import METODOS, NOMBRES, DDOF, VENTANA, UMBRAL_EXITO, episodio_hasta_umbral
+from scripts.entrenar_scripts.buscador_train import model_filename, AGENTES
+from scripts.figuras_scripts.analisis_final import METODOS, NOMBRES, DDOF, VENTANA, UMBRAL_EXITO, episodio_hasta_umbral
 
 # Análisis del experimento con lava mortal (nivel 2, semillas 10 a 19, results/lava/).
 # 1) Muertes en lava y victorias del entrenamiento por tramos (lava_train, victorias_train).

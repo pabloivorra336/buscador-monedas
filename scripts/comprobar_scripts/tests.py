@@ -1,5 +1,5 @@
 """
-Tests del trabajo (python tests.py). Sin pytest: solo asserts.
+Tests del trabajo (python -m scripts.comprobar_scripts.tests). Sin pytest: solo asserts.
 A) Entorno  B) Actualización de la tabla Q calculada a mano  C) Reproducibilidad
 No escribe nada en results/ ni en models/.
 """

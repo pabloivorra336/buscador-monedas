@@ -4,8 +4,8 @@ Comprueba que los resultados guardados se pueden reproducir. No escribe nada en 
 2) Máximo exacto (BFS de optimo_exacto.py) = 19.
 3) Validación cruzada de la BFS con el entorno real (26 096 transiciones).
 """
-from buscador_train import read_config, model_filename, AGENTES
-from buscador_final import config_ejecucion
+from scripts.entrenar_scripts.buscador_train import read_config, model_filename, AGENTES
+from scripts.entrenar_scripts.buscador_final import config_ejecucion
 from entorno.buscador_env import make_env
 import numpy as np
 import random
@@ -48,7 +48,7 @@ def comprobar_modelos(config_file=os.path.join('configs', 'final.yaml')):
     assert total == 30 and coinciden == 30
 
 
-def tiene_main(filename='optimo_exacto.py'):
+def tiene_main(filename=os.path.join('scripts', 'evaluacion_scripts', 'optimo_exacto.py')):
     # se mira el texto del archivo SIN importarlo
     with open(filename, 'r', encoding='utf-8') as f:
         return 'if __name__ == "__main__":' in f.read()
@@ -62,7 +62,7 @@ if __name__ == "__main__":
     if not tiene_main():
         print('PARADA: optimo_exacto.py no tiene if __name__ == "__main__": (no se importa)')
         sys.exit(1)
-    from optimo_exacto import bfs, validar_con_entorno, puntos, META, LIMITE_PASOS, \
+    from scripts.evaluacion_scripts.optimo_exacto import bfs, validar_con_entorno, puntos, META, LIMITE_PASOS, \
         UMBRAL_PUNTOS, RECOMPENSA_META, RECOMPENSA_META_SIN_UMBRAL
 
     # 2) Máximo: el mismo cálculo que el bloque __main__ de optimo_exacto.py

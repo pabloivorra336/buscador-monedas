@@ -14,10 +14,10 @@ import sys
 import json
 import random
 import mo_gymnasium as mo_gym
-import optimo_exacto as oe
+import scripts.evaluacion_scripts.optimo_exacto as oe
 from entorno.mapa import MAPA, mapa_a_maze
 from entorno.buscador_env import BuscadorWrapper
-from buscador_train import read_config
+from scripts.entrenar_scripts.buscador_train import read_config
 
 MAPAS_FILENAME = os.path.join('results', 'mapas_variantes.json')
 LETRAS_MONEDA = 'OCV'
@@ -210,7 +210,7 @@ def dibujar(mapa):
 
 
 if __name__ == "__main__":
-    # uso: python mapas_variantes.py [configs/generalizacion.yaml]
+    # uso: python -m scripts.evaluacion_scripts.mapas_variantes [configs/generalizacion.yaml]
     config_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join('configs', 'generalizacion.yaml')
     config = read_config(config_file)
     mapas, descartados = generar_mapas(config)

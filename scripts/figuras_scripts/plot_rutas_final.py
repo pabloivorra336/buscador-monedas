@@ -1,7 +1,7 @@
 from entorno.buscador_env import make_env
 from entorno.mapa import MAPA, LETRA_FOUR_ROOM, VALORES_MONEDAS
-from buscador_train import read_config, AGENTES
-from plot_policy import jugar_partida_voraz
+from scripts.entrenar_scripts.buscador_train import read_config, AGENTES
+from scripts.figuras_scripts.plot_policy import jugar_partida_voraz
 from matplotlib.patches import Rectangle, Patch
 from matplotlib.lines import Line2D
 import matplotlib.pyplot as plt

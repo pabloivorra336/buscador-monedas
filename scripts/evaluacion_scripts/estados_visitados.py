@@ -3,7 +3,7 @@ import sys
 import json
 import pickle
 import numpy as np
-from optimo_exacto import bfs, META, LIMITE_PASOS
+from scripts.evaluacion_scripts.optimo_exacto import bfs, META, LIMITE_PASOS
 
 # Estados visitados por los agentes del experimento final (nivel 2, 10 semillas por método).
 # Definición (fijada antes de ver resultados): estado visitado = estado (fila, columna, monedas)

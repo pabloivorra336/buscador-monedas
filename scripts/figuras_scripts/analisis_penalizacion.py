@@ -8,8 +8,8 @@ import sys
 import numpy as np
 
 from entorno.buscador_env import make_env
-from buscador_train import model_filename, AGENTES
-from plot_policy import jugar_partida_voraz
+from scripts.entrenar_scripts.buscador_train import model_filename, AGENTES
+from scripts.figuras_scripts.plot_policy import jugar_partida_voraz
 
 # Análisis del estudio de penalización por paso (nivel 2, semillas 10 a 19).
 # Para cada ejecución: carga el modelo, juega UNA partida voraz (ε = 0) en el entorno

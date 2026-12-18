@@ -3,7 +3,7 @@
 # Es una copia de configs/lava.yaml en la que la lista semillas se ha cambiado por
 # semilla: 10, porque buscador_test_human.py pide un solo número (env.reset(seed=...)).
 # Uso:
-#   conda run -n buscador --no-capture-output python buscador_test_human.py configs\lava_humano.yaml
+#   conda run -n buscador --no-capture-output python -m scripts.comprobar_scripts.buscador_test_human configs\lava_humano.yaml
 semilla: 10
 subcarpeta: lava          # resultados en results/lava/ y modelos en models/lava/
 
