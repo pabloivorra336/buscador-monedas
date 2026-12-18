@@ -29,7 +29,7 @@ CASOS = [
 ]
 # Pares comparados (solo estos): diferencia = primer caso - segundo caso
 PARES_CASOS = [(1, 2), (1, 3), (3, 4), (2, 4)]
-# Tramos de muertes en lava (Paso 23): el total es solo descriptivo
+# Tramos de muertes en lava: el total es solo descriptivo
 TRAMOS_MUERTES = [("1_20000", 1, 20000), ("1_5000", 1, 5000), ("15001_20000", 15001, 20000)]
 # Medidas a las que se aplica la regla: (clave, nombre en la tabla, solo con lava mortal)
 MEDIDAS = [
@@ -149,7 +149,7 @@ def resumen(ejecuciones):
 def conclusion(media_a, std_a, media_b, std_b):
     diferencia = media_a - media_b
     mayor = max(std_a, std_b)
-    # caso límite (Paso 30): medias iguales y las dos desviaciones 0 -> no se afirma diferencia
+    # caso límite: medias iguales y las dos desviaciones 0 -> no se afirma diferencia
     if diferencia == 0 and mayor == 0:
         return diferencia, mayor, "no se afirma diferencia"
     return diferencia, mayor, "no se afirma diferencia" if abs(diferencia) < mayor else "diferencia"

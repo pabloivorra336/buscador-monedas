@@ -1,5 +1,5 @@
 """
-Mapas para la prueba de generalización (Paso 31).
+Mapas para la prueba de generalización.
 Misma lava, inicio y meta que MAPA (entorno/mapa.py); solo cambian las monedas (siempre 8).
     Control: el mapa original.
     Familia A: se barajan los tipos entre las 8 casillas que ya tienen moneda.

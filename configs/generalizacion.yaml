@@ -1,4 +1,4 @@
-# Prueba de generalización (Paso 31): modelos del experimento final en mapas con las monedas cambiadas.
+# Prueba de generalización: modelos del experimento final en mapas con las monedas cambiadas.
 # Misma lava, inicio y meta que el mapa original; siempre 8 monedas. No se reentrena nada.
 # Diseño fijado ANTES de ver los resultados.
 semillas: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]   # modelos de configs/final.yaml

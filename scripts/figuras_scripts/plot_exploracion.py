@@ -1,4 +1,4 @@
-# Figura de la robustez con exploración en el test (Paso 32)
+# Figura de la robustez con exploración en el test
 # Solo lee results/analisis_exploracion.json
 import json
 import os

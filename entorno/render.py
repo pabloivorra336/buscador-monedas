@@ -67,6 +67,6 @@ def cerrar():
 
 
 if __name__ == "__main__":
-    # prueba: la ruta hecha a mano del paso 1, dibujada
+    # prueba: la ruta hecha a mano de test_ruta_a_mano, dibujada
     from entorno.buscador_env import test_ruta_a_mano
     test_ruta_a_mano(render_mode='human')

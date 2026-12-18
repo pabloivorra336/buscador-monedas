@@ -37,8 +37,8 @@ class QLearning():
           - rewards_inline_test: un valor cada training_tests[0] episodios, la media de
             training_tests[1] partidas voraces.
           - victorias_train, puntos_train, pasos_train: cómo acaba cada episodio, para medir la tasa
-            de victorias y los episodios hasta el umbral sin volver a jugar (Paso 7).
-          - lava_train: si el episodio acabó en lava (Paso 21). Se devuelve como lista y no como
+            de victorias y los episodios hasta el umbral sin volver a jugar.
+          - lava_train: si el episodio acabó en lava. Se devuelve como lista y no como
             atributo, igual que victorias_train.
         """
         epsilon_greedy = EpsilonGreedyGeom(epsilon_max=self.epsilon_max, epsilon_min=self.epsilon_min,
