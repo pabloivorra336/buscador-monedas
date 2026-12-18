@@ -1,7 +1,8 @@
 """
     Mapa de la política voraz y de V(s) = max_a Q(s, a) sobre el mapa, para los tres métodos
-    (experimento final: nivel 2, semilla 10). Se representa el estado con las banderas iniciales
-    (ninguna moneda cogida). Solo lee los modelos; guarda figuras/politica_v.png.
+    (experimento final: nivel 2, semilla 10). La política se dibuja con las banderas iniciales
+    (ninguna moneda cogida); V(s) es, en cada casilla, el máximo de max_a Q(s, a) entre todas las
+    combinaciones de banderas visitadas. Solo lee los modelos; guarda figuras/politica_v.png.
 """
 from entorno.buscador_env import make_env
 from entorno.mapa import MAPA
@@ -50,6 +51,23 @@ def tabla_politica_v(agente, banderas):
     return politica, valores
 
 
+def tabla_v_max(agente):
+    """
+    Para cada casilla, el mejor valor conocido: el máximo de max_a Q(s, a) entre todos los
+    estados visitados en esa casilla (cualquier combinación de banderas de monedas).
+    Devuelve un diccionario (fila, columna) -> V; las casillas nunca visitadas no aparecen.
+    """
+    valores = {}
+    for clave, q in agente.q_table.items():
+        if np.all(q == 0):
+            continue
+        casilla = (clave[0], clave[1])
+        v = float(np.max(q))
+        if casilla not in valores or v > valores[casilla]:
+            valores[casilla] = v
+    return valores
+
+
 def casillas_no_visitadas(ax, visitadas):
     """
     Pinta en gris las casillas libres cuyo estado no se visitó.
@@ -76,11 +94,12 @@ def plot_politica_v():
         state, info = environment.reset(seed=SEMILLA)
         inicio = (int(state[0]), int(state[1]))
         banderas = [int(x) for x in state[2:]]
-        politica, valores = tabla_politica_v(agente, banderas)
+        politica, _ = tabla_politica_v(agente, banderas)
+        valores = tabla_v_max(agente)
         # comprobación: la flecha de la salida = primer paso de la partida voraz
         posiciones, acciones, total_reward, puntos, terminated = jugar_partida_voraz(agente, environment, SEMILLA)
         environment.close()
-        print(agente_nombre, '| banderas:', banderas, '| casillas con estado visitado:', len(politica),
+        print(agente_nombre, '| banderas:', banderas, '| casillas con política:', len(politica), '| casillas con V(s):', len(valores),
               '| acción en la salida:', politica.get(inicio), '| primer paso voraz:', acciones[0],
               '| coinciden:', politica.get(inicio) == acciones[0])
         datos[agente_nombre] = (politica, valores)
@@ -88,13 +107,18 @@ def plot_politica_v():
     # misma escala de color de V(s) en los tres métodos
     todos = [v for _, valores in datos.values() for v in valores.values()]
     norm = plt.Normalize(vmin=min(todos), vmax=max(todos))
-    cmap = plt.get_cmap('viridis')
+    # escala secuencial de claro a oscuro (azul), distinta del negro de la lava
+    cmap = plt.get_cmap('YlGnBu')
 
-    fig, axes = plt.subplots(2, 3, figsize=(10, 16))
+    # una subfigura por fila, cada una con su título
+    fig = plt.figure(figsize=(10, 13), layout='constrained')
+    sub_politica, sub_v = fig.subfigures(2, 1)
+    axes_politica = sub_politica.subplots(1, 3)
+    axes_v = sub_v.subplots(1, 3)
     for j, agente_nombre in enumerate(NOMBRES):
         politica, valores = datos[agente_nombre]
-        # fila 1: política voraz
-        ax = axes[0, j]
+        # fila 1: política voraz (banderas a cero)
+        ax = axes_politica[j]
         dibujar_mapa(ax)
         casillas_no_visitadas(ax, politica)
         for (fila, col), action in politica.items():
@@ -102,31 +126,32 @@ def plot_politica_v():
             x, y = col + 0.5, fila + 0.5
             ax.annotate('', xy=(x + dx * LARGO, y + dy * LARGO), xytext=(x - dx * LARGO, y - dy * LARGO),
                         arrowprops=dict(arrowstyle='->', color='black', linewidth=1.5))
-        ax.set_title(agente_nombre + '\npolítica voraz', fontsize=10)
-        # fila 2: V(s)
-        ax = axes[1, j]
+        ax.set_title(agente_nombre, fontsize=10)
+        # fila 2: V(s), máximo entre todas las combinaciones de banderas
+        ax = axes_v[j]
         dibujar_mapa(ax)
         casillas_no_visitadas(ax, valores)
         for (fila, col), v in valores.items():
             ax.add_patch(Rectangle((col, fila), 1, 1, facecolor=cmap(norm(v)), edgecolor='gray',
                                    linewidth=0.5, zorder=1))
-        ax.set_title(agente_nombre + '\nV(s) = max_a Q(s, a)', fontsize=10)
-    fig.suptitle('Política voraz y V(s), nivel 2, semilla ' + str(SEMILLA) +
-                 '\nbanderas: sin monedas (ninguna moneda cogida)')
+        ax.set_title(agente_nombre, fontsize=10)
+    sub_politica.suptitle('Política voraz con las banderas a cero (ninguna moneda cogida)\n'
+                          'nivel 2, semilla ' + str(SEMILLA))
+    sub_v.suptitle('V(s): mejor valor conocido en cada casilla (cualquier combinación de monedas)')
 
     sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
-    fig.colorbar(sm, ax=axes[1, :], shrink=0.8, label='V(s) = max_a Q(s, a) (recompensa esperada)')
+    sub_v.colorbar(sm, ax=axes_v, shrink=0.8, label='V(s) = máx. de max_a Q(s, a) (recompensa esperada)')
 
     leyenda = [Patch(facecolor='black', label='Lava (pared)'),
                Patch(facecolor=GRIS, edgecolor='gray', label='Estado no visitado (Q = 0)'),
                Line2D([], [], linestyle='none', label='I salida · M meta'),
                Line2D([], [], linestyle='none', label='O oro (%+g) · C cobre (%+g) · V envenenada (%+g)'
                       % (VALOR['O'], VALOR['C'], VALOR['V']))]
-    fig.legend(handles=leyenda, loc='lower center', ncol=2, fontsize=8)
+    sub_v.legend(handles=leyenda, loc='outside lower center', ncol=2, fontsize=8)
 
     os.makedirs('figuras', exist_ok=True)
     filename = os.path.join('figuras', 'politica_v.png')
-    fig.savefig(filename, dpi=150)
+    fig.savefig(filename, dpi=150, bbox_inches='tight')
     print('Figura guardada en', filename)
 
 
