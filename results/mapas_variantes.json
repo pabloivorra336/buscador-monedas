@@ -31,6 +31,10 @@
         "mapas_por_k": 2
       }
     },
+    "mapas_envenenada_inevitable": [
+      "B_k4_1",
+      "B_k8_1"
+    ],
     "total_episodes_test": 100
   },
   "mapas": [
