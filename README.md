@@ -8,7 +8,7 @@ Autor: **Pablo Ivorra Lidón**
 
 ## 1. El proyecto
 
-Un aventurero cruza un mapa de 18 × 6 casillas entre paredes de lava. Recoge monedas (oro +3, cobre +1, envenenada −5) y debe llegar a la meta. El juego es «El buscador de monedas». Se construye sobre el entorno `four-room-v0` de MO-Gymnasium, con una envoltura (*wrapper*) propia. Los experimentos usan el **nivel 2**: solo se gana si se llega con al menos 5 puntos y en 50 pasos como máximo.
+Un aventurero cruza un mapa de 18 × 6 casillas entre paredes de lava. Recoge monedas (oro +3, cobre +1, envenenada −5) y debe llegar a la meta. El juego es «El buscador de monedas». Se construye sobre el entorno `four-room-v0` de MO-Gymnasium, con una envoltura (*wrapper*) propia. Los experimentos usan el **nivel 2**: solo se gana si se llega con al menos 5 puntos y en 50 pasos como máximo. Es el juego que describe la memoria, que no habla de niveles (ver «Niveles» en el apartado 1.1).
 
 El agente aprende **qué monedas coger y por qué camino ir**. Las envenenadas son atajos: el camino más corto a la meta (24 pasos) las pisa las dos, y esquivarlas cuesta 28 pasos.
 
@@ -71,7 +71,7 @@ LL.L.L   16
 | **Truncamiento** | `truncated` al llegar a `limite_pasos` (`TimeLimit` de Gymnasium): 200 en nivel 1, 50 en nivel 2. Si la meta se alcanza justo en el último paso, cuenta como meta. En la actualización, el truncamiento se trata como final: Q(s′) = 0 (igual en los tres métodos). |
 | **Factor de descuento γ** | Hiperparámetro del YAML (0,99 por defecto). Se elige con el barrido α–γ. |
 
-**Niveles** (parámetro `nivel` del YAML):
+**Niveles** (parámetro `nivel` del YAML). La memoria solo usa el nivel 2; el nivel 1 es una versión más sencilla que se usa en pruebas y comprobaciones:
 
 | Nivel | Reglas | YAML |
 |---|---|---|
@@ -242,13 +242,13 @@ buscador-monedas/
 ├── scripts/
 │   ├── entrenar_scripts/         entrenamientos y barridos (6 scripts)
 │   ├── evaluacion_scripts/       test, búsqueda exacta, generalización y exploración (7)
-│   ├── figuras_scripts/          análisis, tablas y figuras (12)
+│   ├── figuras_scripts/          análisis, tablas y figuras (13)
 │   └── comprobar_scripts/        tests, reproducibilidad y modo humano (3)
 ├── models/                       tablas Q entrenadas (.pkl)
 │   ├── qtable_<agente>_nivel2_semilla<10-19>.pkl    caso 1: experimento final (30)
 │   ├── qtable_qlearning_nivel<1|2>_semilla0.pkl      pruebas de configs/base.yaml y nivel2.yaml
 │   ├── lava/                     caso 2: lava mortal (30)
-│   ├── penalizacion/paso_<p>/    estudio de penalización: −0.05, −0.1, −0.25, −0.5 (4 × 30)
+│   ├── penalizacion/paso_<p>/    estudio de penalización: −0,05, −0,1, −0,25, −0,5 (4 × 30)
 │   └── lava_penalizacion/        caso 4: lava mortal + penalización −0,25 (30)
 ├── results/                      resultados en bruto (.json) y tablas (.md, .csv)
 │   ├── train_*.json, barrido_*.json, analisis_*.json, tabla_*.md|csv, ...
@@ -355,7 +355,7 @@ python -m agentes.heuristico
 
 100 partidas en nivel 1 y nivel 2 (semilla 0). En nivel 2: aleatorio −9,15 de media; heurístico −15,0 (24 pasos, pisa las dos envenenadas). Las cifras de la tabla final (1000 partidas, semillas 10–19) salen del paso C: `buscador_train` juega los dos baselines con la misma semilla que cada agente y las guarda en su JSON.
 
-*En la memoria:* filas Aleatorio y Heurístico de la Tabla 1 y sus dos líneas en la Figura 1 (apartado 5.1).
+*En la memoria:* filas Aleatorio y Heurístico de la Tabla 1 y sus dos líneas en la Figura 2 (apartado 5.1).
 
 **B) Barridos de hiperparámetros** (grueso y fino). Entrena. Genera `results/barrido_*.json` y `figuras/barrido_*_nivel2[_fino].png` (mapas de calor).
 
@@ -379,7 +379,7 @@ python -m scripts.entrenar_scripts.buscador_train_opt configs/fino_expected_sars
 
 Al final se abre el mapa de calor; el script termina al cerrarlo (el JSON y el PNG ya están guardados).
 
-*En la memoria:* apartado 4 (diseño y barridos) y Anexo A (Figura 5).
+*En la memoria:* apartado 4 (diseño y barridos) y Anexo A (Figura 6).
 
 **C) Experimento final** (30 modelos: 3 métodos × semillas 10–19). Entrena. ~9 min.
 
@@ -389,7 +389,7 @@ python -m scripts.entrenar_scripts.buscador_final configs/final.yaml
 
 Genera los 30 modelos de `models/`, los 30 `results/train_*_nivel2_semilla1*_*.json` y `results/hardware_final.json`. De ahí salen la tabla final, las curvas y las rutas (paso H).
 
-*En la memoria:* apartado 5.1, Tabla 1, Figuras 1 a 3 y Anexo B.
+*En la memoria:* apartado 5.1, Tabla 1, Figuras 2 a 4 y Anexo B.
 
 Resultado (como la Tabla 1 de la memoria; datos de `results/tabla_final.md` y de los JSON de entrenamiento):
 
@@ -414,7 +414,7 @@ python -m scripts.entrenar_scripts.entrenar_demo configs/lava_penalizacion.yaml 
 ```
 
 - Lava mortal (caso 2): 30 ejecuciones en `models/lava/` y `results/lava/`. *En la memoria:* apartado 5.2.1 (ni `tabla_lava` ni `lava_muertes.png` aparecen en ella).
-- Penalización por paso −0,05, −0,1, −0,25 y −0,5: 120 ejecuciones en `penalizacion/paso_<p>/`. La de −0,25 es el caso 3 (Penalización). La penalización 0 es el experimento final. Por penalización: ~9, ~23, ~13 y ~6 min. *En la memoria:* apartado 5.2.2 y Anexo C (Figuras 6 y 7 y la tabla por valor de penalización).
+- Penalización por paso −0,05, −0,1, −0,25 y −0,5: 120 ejecuciones en `penalizacion/paso_<p>/`. La de −0,25 es el caso 3 (Penalización). La penalización 0 es el experimento final. Por penalización: ~9, ~23, ~13 y ~6 min. *En la memoria:* apartado 5.2.2 y Anexo C (Figuras 7 y 8 y la tabla por valor de penalización).
 - Lava mortal + penalización −0,25 (caso 4, Ambas): 30 ejecuciones en `lava_penalizacion/`.
 - Los cuatro casos juntos (Base, Lava mortal, Penalización y Ambas) se comparan con `analisis_casos` (paso H). *En la memoria:* apartado 5.2.3 y Tabla 2.
 
@@ -445,7 +445,7 @@ python -m scripts.evaluacion_scripts.analisis_exploracion
 
 Juega los 120 modelos de los 4 casos con ε = 0, 0,01, 0,05, 0,10, 0,15 y 0,20 (100 partidas por modelo y ε). Resultado: `results/tabla_exploracion.md` y `results/analisis_exploracion.json`. La figura sale con `plot_exploracion` (paso H).
 
-*En la memoria:* apartado 5.4, Tabla 4 y Figura 4.
+*En la memoria:* apartado 5.4, Tabla 4 y Figura 5.
 
 **H) Análisis, tablas y figuras.** No reentrenan. Cada uno tarda entre 4 y 10 s. El orden importa solo donde se indica.
 
@@ -456,13 +456,13 @@ python -m scripts.figuras_scripts.analisis_final            # Tabla 1 (5.1)
 python -m scripts.figuras_scripts.analisis_lava             # tabla_lava: no aparece en la memoria
 python -m scripts.figuras_scripts.analisis_penalizacion     # 5.2.2 y tabla del Anexo C; antes de plot_penalizacion
 python -m scripts.figuras_scripts.analisis_casos            # Tabla 2 (5.2.3)
-python -m scripts.figuras_scripts.plot_final                # Figuras 1 y 2 (5.1)
+python -m scripts.figuras_scripts.plot_mapa                 # Figura 1 (apartado 2)
+python -m scripts.figuras_scripts.plot_final                # Figuras 2 y 3 (5.1)
 python -m scripts.figuras_scripts.plot_lava                 # no aparece en la memoria
-python -m scripts.figuras_scripts.plot_penalizacion         # Figuras 6 y 7 (Anexo C)
-python -m scripts.figuras_scripts.plot_exploracion          # Figura 4 (5.4); después del paso G
-python -m scripts.figuras_scripts.plot_rutas_final          # Figura 3 (5.1)
-python -m scripts.figuras_scripts.plot_politica_v           # Anexo D
-python -m scripts.figuras_scripts.plot_policy qlearning 2   # no aparece en la memoria (apoyo, apartado 10)
+python -m scripts.figuras_scripts.plot_penalizacion         # Figuras 7 y 8 (Anexo C)
+python -m scripts.figuras_scripts.plot_exploracion          # Figura 5 (5.4); después del paso G
+python -m scripts.figuras_scripts.plot_rutas_final          # Figura 4 (5.1)
+python -m scripts.figuras_scripts.plot_politica_v           # Figura 9 (Anexo D)
 ```
 
 **Figuras** (`figuras/`):
@@ -470,21 +470,20 @@ python -m scripts.figuras_scripts.plot_policy qlearning 2   # no aparece en la m
 | Archivo | Qué muestra | Script | Memoria |
 |---|---|---|---|
 | `mapa_juego.png` | Mapa del juego (18 × 6): lava, suelo, inicio (I), meta (M) y monedas con su valor (oro +3, cobre +1, envenenada −5). | `plot_mapa` | Figura 1 (apartado 2) |
-| `barrido_qlearning_nivel2.png` | Barrido grueso de Q-learning, nivel 2: mapa de calor de la recompensa media del test voraz para cada (α, γ), media de 3 semillas. | `buscador_train_opt` | Figura 5 (Anexo A) |
-| `barrido_sarsa_nivel2.png` | Igual, para SARSA. | `buscador_train_opt` | Figura 5 (Anexo A) |
-| `barrido_expected_sarsa_nivel2.png` | Igual, para Expected SARSA. | `buscador_train_opt` | Figura 5 (Anexo A) |
-| `barrido_<agente>_nivel2_fino.png` | Barrido fino: igual, con la rejilla fina y 5 semillas (3 figuras). | `buscador_train_opt` | Figura 5 (Anexo A) |
-| `curvas_final.png` | Curvas de aprendizaje del experimento final, con los baselines. | `plot_final` | Figura 1 (apartado 5.1) |
-| `tasa_exito_final.png` | Tasa de éxito durante el entrenamiento. | `plot_final` | Figura 2 (apartado 5.1) |
-| `rutas_final.png` | Ruta voraz de los tres métodos (semilla 10). | `plot_rutas_final` | Figura 3 (apartado 5.1) |
-| `politica_v.png` | Mapa de la política voraz (banderas a cero) y de V(s) (máximo entre combinaciones de monedas) de los tres métodos (semilla 10). | `plot_politica_v` | Anexo D |
-| `ruta_qlearning_nivel2.png` | Ruta voraz de Q-learning (`nivel2.yaml`, semilla 0) sobre el mapa: una flecha numerada por paso; una «x» si choca con la lava. El título da pasos, recompensa total y puntos. | `plot_policy` | No aparece en la memoria |
+| `barrido_qlearning_nivel2.png` | Barrido grueso de Q-learning, nivel 2: mapa de calor de la recompensa media del test voraz para cada (α, γ), media de 3 semillas. | `buscador_train_opt` | Figura 6 (Anexo A) |
+| `barrido_sarsa_nivel2.png` | Igual, para SARSA. | `buscador_train_opt` | Figura 6 (Anexo A) |
+| `barrido_expected_sarsa_nivel2.png` | Igual, para Expected SARSA. | `buscador_train_opt` | Figura 6 (Anexo A) |
+| `barrido_<agente>_nivel2_fino.png` | Barrido fino: igual, con la rejilla fina y 5 semillas (3 figuras). | `buscador_train_opt` | Figura 6 (Anexo A) |
+| `curvas_final.png` | Curvas de aprendizaje del experimento final, con los baselines. | `plot_final` | Figura 2 (apartado 5.1) |
+| `tasa_exito_final.png` | Tasa de éxito durante el entrenamiento. | `plot_final` | Figura 3 (apartado 5.1) |
+| `rutas_final.png` | Ruta voraz de los tres métodos (semilla 10). | `plot_rutas_final` | Figura 4 (apartado 5.1) |
+| `politica_v.png` | Mapa de la política voraz (banderas a cero) y de V(s) (máximo entre combinaciones de monedas) de los tres métodos (semilla 10). | `plot_politica_v` | Figura 9 (Anexo D) |
 | `lava_muertes.png` | Muertes en lava durante el entrenamiento (caso 2, Lava mortal). | `plot_lava` | No aparece en la memoria |
-| `penalizacion_resumen.png` | Victorias y pasos frente a la penalización por paso. | `plot_penalizacion` | Figura 6 (Anexo C) |
-| `penalizacion_rutas.png` | Rutas voraces con penalización −0,5 (semilla 10). | `plot_penalizacion` | Figura 7 (Anexo C) |
-| `exploracion_victorias.png` | Victorias frente a ε en el test, en los 4 casos. | `plot_exploracion` | Figura 4 (apartado 5.4) |
+| `penalizacion_resumen.png` | Victorias y pasos frente a la penalización por paso. | `plot_penalizacion` | Figura 7 (Anexo C) |
+| `penalizacion_rutas.png` | Rutas voraces con penalización −0,5 (semilla 10). | `plot_penalizacion` | Figura 8 (Anexo C) |
+| `exploracion_victorias.png` | Victorias frente a ε en el test, en los 4 casos. | `plot_exploracion` | Figura 5 (apartado 5.4) |
 
-La Figura 5 (Anexo A) reúne los 6 mapas de calor de los barridos, grueso y fino.
+La Figura 6 (Anexo A) reúne los 6 mapas de calor de los barridos, grueso y fino.
 
 **Tablas de la memoria:** Tabla 1 = `tabla_final` (5.1); Tabla 2 = `tabla_casos` (5.2.3); Tabla 3 = `tabla_generalizacion` (5.3); Tabla 4 = `tabla_exploracion` (5.4). La tabla por valor de penalización del Anexo C sale de `tabla_penalizacion`. `tabla_lava` no aparece en la memoria.
 
