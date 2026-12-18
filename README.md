@@ -292,6 +292,7 @@ Los «casos» son las cuatro combinaciones de lava mortal (sí/no) y penalizaci�
 | `analisis_lava` | Tabla del caso 2 (muertes en lava, victorias, comparación entre métodos). | `results/analisis_lava.json`, `results/tabla_lava.md` y `.csv` |
 | `analisis_penalizacion` | Tabla del estudio de penalización (5 valores, incluido el 0). | `results/analisis_penalizacion.json`, `results/tabla_penalizacion.md` y `.csv` |
 | `analisis_casos` | Comparación de los 4 casos. | `results/analisis_casos.json` y `results/tabla_casos.md` |
+| `plot_mapa` | Dibuja el mapa del juego leído de `entorno/mapa.py` (lava, suelo, inicio, meta y monedas con su valor). | `figuras/mapa_juego.png` |
 | `plot_final` | Curvas de aprendizaje con los baselines y tasa de éxito del experimento final. | `figuras/curvas_final.png` y `figuras/tasa_exito_final.png` |
 | `plot_lava` | Muertes en lava durante el entrenamiento. | `figuras/lava_muertes.png` |
 | `plot_penalizacion` | Victorias y pasos frente a la penalización, y rutas con −0,5. Necesita `analisis_penalizacion.json`. | `figuras/penalizacion_resumen.png` y `figuras/penalizacion_rutas.png` |
@@ -468,6 +469,7 @@ python -m scripts.figuras_scripts.plot_policy qlearning 2   # no aparece en la m
 
 | Archivo | Qué muestra | Script | Memoria |
 |---|---|---|---|
+| `mapa_juego.png` | Mapa del juego (18 × 6): lava, suelo, inicio (I), meta (M) y monedas con su valor (oro +3, cobre +1, envenenada −5). | `plot_mapa` | Figura 1 (apartado 2) |
 | `barrido_qlearning_nivel2.png` | Barrido grueso de Q-learning, nivel 2: mapa de calor de la recompensa media del test voraz para cada (α, γ), media de 3 semillas. | `buscador_train_opt` | Figura 5 (Anexo A) |
 | `barrido_sarsa_nivel2.png` | Igual, para SARSA. | `buscador_train_opt` | Figura 5 (Anexo A) |
 | `barrido_expected_sarsa_nivel2.png` | Igual, para Expected SARSA. | `buscador_train_opt` | Figura 5 (Anexo A) |
