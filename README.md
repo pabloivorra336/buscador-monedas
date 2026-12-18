@@ -104,9 +104,11 @@ Expected SARSA no se vio en clase. En `expected_sarsa.py` π da ε/4 a cada acci
 
 ---
 
-## 2. Empezar rápido
+## 2. Instalación y uso básico
 
 Probado en **Windows 11** con **Python 3.11** (3.11.18), solo CPU.
+
+### 2.1. Instalar
 
 **Opción A: conda** (la usada en el trabajo):
 
@@ -118,7 +120,7 @@ conda activate buscador
 pip install -r requirements.txt
 ```
 
-En Windows, si `conda activate` falla en PowerShell, abre **Anaconda Prompt** (en el menú Inicio) y escribe ahí los mismos comandos.
+Si `conda activate` falla en PowerShell, abre **Anaconda Prompt** (menú Inicio) y escribe ahí los mismos comandos.
 
 **Opción B: venv** (Windows, sin conda; necesita Python 3.11 instalado):
 
@@ -132,50 +134,83 @@ pip install -r requirements.txt
 
 `requirements.txt` tiene las versiones exactas (entre otras `mo-gymnasium==1.3.2`, `gymnasium==1.4.0`, `numpy==2.4.6`, `pygame==2.6.1`, `matplotlib==3.11.2`, `plotly==7.2.0`, `PyYAML==6.0.4`, `tqdm==4.70.1`).
 
-**Todos los scripts se ejecutan desde la raíz del repositorio y como módulos** (`python -m carpeta.script`). Importan `entorno/`, `agentes/`, `libAI/` y `scripts/` como paquetes, y leen `configs/`.
+### 2.2. Comandos de test, caso por caso
 
-Si `conda activate` falla en la terminal, cualquier comando se puede lanzar así:
+Todos los scripts se ejecutan **desde la raíz del repositorio, con el entorno activado y como módulos** (`python -m carpeta.script`). Los comandos de este apartado no escriben en `results/` ni en `models/` (`tests` solo hace entrenamientos cortos en memoria).
 
-```bash
-conda run -n buscador --no-capture-output python -m <modulo> [argumentos]
-```
-
-(`--no-capture-output` hace que la consola se vea al momento; en el modo humano hace falta).
-
-**Comprobar que todo funciona** (menos de un minuto en total):
+Test de un modelo guardado. Cada uno tarda ~4 s y abre una gráfica de la recompensa de cada partida; el script termina al cerrarla. Para verlo en una ventana, añade `human 1` al final (~15 s). El valor de cada línea es la recompensa esperada.
 
 ```bash
-python -m scripts.comprobar_scripts.tests
-python -m scripts.comprobar_scripts.comprobar_reproducibilidad
+# Nivel 1 (base.yaml): monedas fijas, sin umbral. Esperado: 16,0
+python -m scripts.evaluacion_scripts.buscador_test
+
+# Nivel 2 (nivel2.yaml): umbral de 5 puntos y límite de 50 pasos. Esperado: 15,0
+python -m scripts.evaluacion_scripts.buscador_test configs/nivel2.yaml
+
+# Caso 1, Base (experimento final: sin lava mortal, sin penalización)
+python -m scripts.evaluacion_scripts.buscador_test configs/final.yaml qlearning 10        # 18,0
+python -m scripts.evaluacion_scripts.buscador_test configs/final.yaml sarsa 10            # 18,0
+python -m scripts.evaluacion_scripts.buscador_test configs/final.yaml expected_sarsa 10   # 19,0
+
+# Caso 2, solo lava mortal
+python -m scripts.evaluacion_scripts.buscador_test configs/lava.yaml qlearning 10         # 15,0
+python -m scripts.evaluacion_scripts.buscador_test configs/lava.yaml sarsa 10             # 16,0
+python -m scripts.evaluacion_scripts.buscador_test configs/lava.yaml expected_sarsa 10    # 15,0
+
+# Caso 3, solo penalización (−0,25 por paso)
+python -m scripts.evaluacion_scripts.buscador_test configs/penalizacion_test.yaml qlearning 10        # 6,0
+python -m scripts.evaluacion_scripts.buscador_test configs/penalizacion_test.yaml sarsa 10            # 6,0
+python -m scripts.evaluacion_scripts.buscador_test configs/penalizacion_test.yaml expected_sarsa 10   # 6,0
+
+# Caso 4, ambas (lava mortal + penalización −0,25)
+python -m scripts.evaluacion_scripts.buscador_test configs/lava_penalizacion.yaml qlearning 10        # 6,5
+python -m scripts.evaluacion_scripts.buscador_test configs/lava_penalizacion.yaml sarsa 10            # 6,5
+python -m scripts.evaluacion_scripts.buscador_test configs/lava_penalizacion.yaml expected_sarsa 10   # 6,0
 ```
 
-El primero debe acabar con `TODOS LOS TESTS OK` (unos 5 s). El segundo, con `REPRODUCIBILIDAD OK` (unos 10 s). Ninguno escribe en `results/` ni en `models/`. Más detalles en el apartado 9.
+Tests del código y del entorno (no dependen de ningún caso):
 
-### 2.1. Guía rápida: qué comando para cada situación
+```bash
+python -m scripts.comprobar_scripts.tests                       # ~5 s. Termina con: TODOS LOS TESTS OK
+python -m scripts.comprobar_scripts.comprobar_reproducibilidad  # ~10 s. Termina con: REPRODUCIBILIDAD OK
+python -m entorno.buscador_env                                  # ~4 s. 12 líneas «OK» (incluye lava y penalización)
+```
 
-Todos se lanzan desde la raíz del repositorio, con el entorno activado. ⚠️ = entrena y cambia `models/` o `results/`: hazlo en una **copia** del repositorio (apartado 6, «Antes de reentrenar»).
+Jugar tú mismo con el teclado (teclas en el apartado 4):
 
-| Quiero… | Comando |
-|---|---|
-| Instalar | Opción A u opción B de arriba. |
-| Comprobar que todo funciona (< 1 min) | `python -m scripts.comprobar_scripts.tests`<br>`python -m scripts.comprobar_scripts.comprobar_reproducibilidad` |
-| Ver un agente jugando, una demo (~12 s: 46 pasos a 4 por segundo) | `python -m scripts.evaluacion_scripts.buscador_test configs/final.yaml qlearning 10 human 1` |
-| Jugar yo | `python -m scripts.comprobar_scripts.buscador_test_human configs/nivel2.yaml` |
-| Regenerar las tablas y figuras de la memoria sin reentrenar (~2–3 min en total) | Pasos F, G y H del apartado 6, en ese orden. |
-| Probar un modelo concreto (~4 s) | `python -m scripts.evaluacion_scripts.buscador_test configs/lava.yaml sarsa 13`<br>(YAML del caso, agente `qlearning`/`sarsa`/`expected_sarsa` y semilla 10–19) |
-| ⚠️ Reentrenar un solo agente, rápido (~15 s) | `python -m scripts.entrenar_scripts.buscador_train configs/nivel2.yaml` |
-| ⚠️ Reproducir todo el experimento final (~9 min) | `python -m scripts.entrenar_scripts.buscador_final configs/final.yaml`<br>No empieza si ya existen los modelos: bórralos antes en la copia. |
-| ⚠️ Repetir un barrido de hiperparámetros (~17–30 min cada uno) | `python -m scripts.entrenar_scripts.buscador_train_opt configs/fino_qlearning.yaml`<br>(los 6 YAML, en el paso B del apartado 6) |
+```bash
+python -m scripts.comprobar_scripts.buscador_test_human configs/nivel2.yaml             # nivel 2
+python -m scripts.comprobar_scripts.buscador_test_human configs/lava_humano.yaml        # solo lava
+python -m scripts.comprobar_scripts.buscador_test_human configs/lava_penalizacion.yaml  # ambas
+```
 
-### 2.2. Si algo falla
+Más detalles de las comprobaciones en el apartado 9.
+
+### 2.3. Guía rápida: qué comando para cada situación
+
+Con el entorno activado y desde la raíz. Los que entrenan cambian `models/` y `results/`: hazlo en una **copia** del repositorio (apartado 6, «Antes de reentrenar»).
+
+| Quiero… | Comando | ¿Cambia models/ o results/? |
+|---|---|---|
+| Instalar | Opción A u opción B del apartado 2.1 | No |
+| Comprobar que todo funciona (< 1 min) | `python -m scripts.comprobar_scripts.tests`<br>`python -m scripts.comprobar_scripts.comprobar_reproducibilidad` | No |
+| Ver un agente jugando (demo, ~15 s) | `python -m scripts.evaluacion_scripts.buscador_test configs/final.yaml qlearning 10 human 1` | No |
+| Jugar yo | `python -m scripts.comprobar_scripts.buscador_test_human configs/nivel2.yaml` | No |
+| Probar un modelo concreto (~4 s) | `python -m scripts.evaluacion_scripts.buscador_test configs/lava.yaml sarsa 13`<br>(YAML del caso, agente `qlearning`, `sarsa` o `expected_sarsa` y semilla 10–19) | No |
+| Regenerar las tablas y figuras de la memoria (~2–3 min) | Pasos F, G y H del apartado 6, en ese orden | No |
+| Reentrenar un solo agente (~15 s) | `python -m scripts.entrenar_scripts.buscador_train configs/nivel2.yaml`<br>(cierra la gráfica al acabar) | **Sí** |
+| Reproducir el experimento final (~9 min) | `python -m scripts.entrenar_scripts.buscador_final configs/final.yaml`<br>No empieza si ya existen los modelos: bórralos antes en la copia. | **Sí** |
+| Repetir un barrido de hiperparámetros (~17–30 min cada uno) | `python -m scripts.entrenar_scripts.buscador_train_opt configs/fino_qlearning.yaml`<br>(los 6 YAML, en el paso B del apartado 6) | **Sí** |
+
+### 2.4. Si algo falla
 
 | Problema | Solución |
 |---|---|
-| `conda activate` falla en PowerShell. | Usa **Anaconda Prompt** en lugar de PowerShell. O, sin activar, lanza cada comando con `conda run -n buscador --no-capture-output python -m <modulo> [argumentos]`. |
+| `conda activate` falla en PowerShell. | Usa **Anaconda Prompt**. O, sin activar, lanza cada comando con `conda run -n buscador --no-capture-output python -m <modulo> [argumentos]`. |
 | `No module named 'entorno'` (o `'agentes'`, `'libAI'`, `'scripts'`). | Ejecuta desde la **raíz** del repositorio (la carpeta `buscador-monedas`) y **como módulo**: `python -m scripts.evaluacion_scripts.buscador_test`, no `python scripts/evaluacion_scripts/buscador_test.py`. |
-| Versión de Python incorrecta (por ejemplo, `pip install -r requirements.txt` falla). | El trabajo solo se ha probado con **Python 3.11** (3.11.18). Crea el entorno con `conda create -n buscador python=3.11` o `py -3.11 -m venv .venv`, actívalo e instala de nuevo. |
+| Versión de Python incorrecta (por ejemplo, `pip install -r requirements.txt` falla). | Solo se ha probado con **Python 3.11** (3.11.18). Crea el entorno con `conda create -n buscador python=3.11` o `py -3.11 -m venv .venv`, actívalo e instala de nuevo. |
 | La ventana de pygame no se abre o se cierra. | Con `conda run`, añade `--no-capture-output` (en el modo humano hace falta). La ventana de `buscador_test ... human 1` se cierra sola al acabar la partida: para ver más, sube el último número (partidas). En el modo humano, `Esc` o cerrar la ventana sale del juego. |
-| Un script de entrenamiento no empieza porque ya existen modelos. | Es a propósito: `buscador_final`, `buscador_lava` y `buscador_penalizacion` no sobrescriben (tampoco `diagnostico_semillas` si existe su JSON). Trabaja en una **copia** del repositorio y borra ahí sus `.pkl` y sus `train_*.json` (apartado 6, «Antes de reentrenar»). |
+| Un script de entrenamiento no empieza porque ya existen modelos. | Es a propósito: `buscador_final`, `buscador_lava` y `buscador_penalizacion` no sobrescriben (tampoco `diagnostico_semillas` si existe su JSON). Trabaja en una **copia** y borra ahí sus `.pkl` y sus `train_*.json` (apartado 6, «Antes de reentrenar»). |
 
 ---
 
